@@ -19,42 +19,41 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
   const isHighChance = neetScore >= 450;
   const isMediumChance = neetScore >= 350 && neetScore < 450;
 
-  let estimatedTuitionPerYear = domicile === 'West Bengal' ? 'Regulated State / PPP Structure' : 'Management Quota Norms';
   let hostelFee = hostelType === 'AC with Mess' ? 150000 : hostelType === 'Non-AC with Mess' ? 120000 : 0;
 
   // Matching scholarships
   let matchedScholarship = 'West Bengal Student Credit Card (WBSCC) - Up to ₹10 Lakhs at 4% simple interest.';
   if (category === 'Minority' || category === 'OBC-A') {
-    matchedScholarship = 'WBMDFC Aikyashree Scholarship + WBSCC Education Loan.';
+    matchedScholarship = 'WBMDFC Aikyashree Scholarship + WBSCC Education Loan Scheme.';
   } else if (category === 'SC' || category === 'ST' || category === 'OBC-B') {
-    matchedScholarship = 'OASIS Merit Scholarship + Govt. Fee Concession.';
+    matchedScholarship = 'OASIS Merit-cum-Means Scholarship + Govt. Fee Concession.';
   } else if (neetScore >= 500 && domicile === 'West Bengal') {
     matchedScholarship = 'Swami Vivekananda Merit-cum-Means (SVMCM) - Up to ₹96,000/yr + WBSCC Loan.';
   }
 
   return (
     <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/90 bg-white/85 shadow-2xl backdrop-blur-2xl">
+      <div className="glass-neu-panel rounded-3xl p-6 sm:p-10 border border-white/95">
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-200">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider neu-badge text-teal-800 border border-white/80">
             <Calculator className="w-3.5 h-3.5 text-teal-600" />
             <span>Interactive Admission Aid</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             NEET-UG 2026 Score & Fee Estimator
           </h2>
-          <p className="text-slate-600 text-sm leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Calculate your admission eligibility, explore seat categories, and discover government scholarship benefits for your MBBS studies at JHMCRI.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls Form */}
-          <div className="lg:col-span-6 space-y-5 glass-card rounded-3xl p-6 border border-slate-200/80 bg-white shadow-md">
+          <div className="lg:col-span-6 space-y-5 glass-neu-card rounded-3xl p-6 border border-white/90">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-bold text-slate-800">Your Expected NEET-UG Score: (0 - 720)</label>
-                <span className="text-base font-black text-teal-700 bg-teal-50 px-3 py-1 rounded-xl border border-teal-200">
+                <span className="text-base font-black text-teal-800 neu-badge px-3 py-1 rounded-xl">
                   {neetScore} Marks
                 </span>
               </div>
@@ -81,10 +80,11 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none text-slate-800"
+                  className="w-full px-3 py-2.5 text-xs neu-inset rounded-xl text-slate-800 outline-none"
                 >
                   <option value="General">General (UR)</option>
-                  <option value="OBC-A">OBC-A (Minority)</option>
+                  <option value="Minority">Minority / Aikyashree</option>
+                  <option value="OBC-A">OBC-A</option>
                   <option value="OBC-B">OBC-B</option>
                   <option value="SC">SC (Scheduled Caste)</option>
                   <option value="ST">ST (Scheduled Tribe)</option>
@@ -97,7 +97,7 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
                 <select
                   value={domicile}
                   onChange={(e) => setDomicile(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none text-slate-800"
+                  className="w-full px-3 py-2.5 text-xs neu-inset rounded-xl text-slate-800 outline-none"
                 >
                   <option value="West Bengal">West Bengal Domicile</option>
                   <option value="Other State">Other State (All India)</option>
@@ -110,7 +110,7 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
               <select
                 value={hostelType}
                 onChange={(e) => setHostelType(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none text-slate-800"
+                className="w-full px-3 py-2.5 text-xs neu-inset rounded-xl text-slate-800 outline-none"
               >
                 <option value="AC with Mess">AC Room with Multi-Cuisine Mess (₹1,50,000 / Yr)</option>
                 <option value="Non-AC with Mess">Non-AC Room with Mess (₹1,20,000 / Yr)</option>
@@ -121,11 +121,11 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
 
           {/* Real-time Assessment Summary Card */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-teal-950 text-white shadow-2xl space-y-4">
+            <div className="p-7 rounded-3xl bg-gradient-to-br from-slate-900 to-teal-950 text-white shadow-2xl border border-teal-800/60 space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300">Admission Assessment</span>
-                  <h3 className="text-xl font-bold text-white">JHMCRI Eligibility Summary</h3>
+                  <h3 className="text-xl font-bold text-white tracking-tight">JHMCRI Eligibility Summary</h3>
                 </div>
                 <div className={`px-3 py-1 rounded-full text-xs font-bold ${
                   isEligible ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-red-500/20 text-red-300 border border-red-500/40'
@@ -135,26 +135,26 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
                   <span className="text-slate-300">Counselling Stream:</span>
                   <span className="font-bold text-amber-300">
                     {domicile === 'West Bengal' ? 'WBMCC State Quota & Management' : 'Management Quota'}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
                   <span className="text-slate-300">Chance of Allotment:</span>
                   <span className={`font-bold ${isHighChance ? 'text-emerald-400' : isMediumChance ? 'text-amber-300' : 'text-slate-300'}`}>
                     {isHighChance ? 'High (R1 / R2 Preferred)' : isMediumChance ? 'Good (R2 / Mop-Up)' : 'Eligible in Stray Vacancy'}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                   <span className="text-slate-400 font-semibold block">Matched Govt. Scholarship / Loan:</span>
                   <p className="font-bold text-teal-200">{matchedScholarship}</p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
                   <span className="text-slate-300">Hostel & Dining Plan:</span>
                   <span className="font-bold text-white">
                     {hostelFee > 0 ? `₹${hostelFee.toLocaleString('en-IN')} / Year` : 'Day Scholar (₹0)'}
@@ -162,10 +162,10 @@ export default function NeetFeeCalculator({ onOpenEnquiry }: NeetFeeCalculatorPr
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row gap-2">
+              <div className="pt-2">
                 <button
                   onClick={onOpenEnquiry}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer text-center"
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer text-center border border-teal-400/40"
                 >
                   Book Priority Counselling Session
                 </button>

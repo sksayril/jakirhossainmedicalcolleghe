@@ -25,56 +25,145 @@ body {
 
 /* Glassmorphism Utilities */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 10px 30px -5px rgba(0, 40, 60, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 36px -6px rgba(13, 148, 136, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 24px -2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px -4px rgba(13, 148, 136, 0.15);
-  border-color: rgba(13, 148, 136, 0.3);
+  box-shadow: 0 16px 36px -4px rgba(13, 148, 136, 0.16), 0 0 0 1px rgba(13, 148, 136, 0.25);
+  border-color: rgba(255, 255, 255, 0.95);
 }
 
 .glass-nav {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
 }
 
 .glass-dropdown {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 48px -15px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
 .glass-dark {
   background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
+}
+
+/* Neumorphism ("mio morfisum" / Soft UI) Utilities */
+.neu-flat {
+  background: #f1f5f9;
+  box-shadow: 7px 7px 16px rgba(164, 178, 196, 0.38), -7px -7px 16px rgba(255, 255, 255, 0.95);
+}
+
+.neu-raised {
+  background: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 8px 8px 20px rgba(160, 176, 196, 0.38), -8px -8px 20px rgba(255, 255, 255, 0.95);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-raised:hover {
+  transform: translateY(-3px);
+  box-shadow: 12px 12px 26px rgba(160, 176, 196, 0.46), -10px -10px 24px rgba(255, 255, 255, 1);
+}
+
+.neu-inset {
+  background: #f1f5f9;
+  box-shadow: inset 4px 4px 9px rgba(160, 176, 196, 0.38), inset -4px -4px 9px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.neu-button {
+  background: linear-gradient(145deg, #ffffff, #f1f5f9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 5px 5px 12px rgba(160, 176, 196, 0.35), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.neu-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 7px 7px 16px rgba(160, 176, 196, 0.42), -7px -7px 16px rgba(255, 255, 255, 1);
+}
+
+.neu-button:active {
+  transform: translateY(0px);
+  box-shadow: inset 3px 3px 6px rgba(160, 176, 196, 0.38), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
+}
+
+.neu-badge {
+  background: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 3px 3px 8px rgba(160, 176, 196, 0.3), -3px -3px 8px rgba(255, 255, 255, 0.95);
+}
+
+.neu-icon {
+  background: linear-gradient(145deg, #ffffff, #f1f5f9);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 4px 4px 10px rgba(160, 176, 196, 0.32), -4px -4px 10px rgba(255, 255, 255, 0.95);
+}
+
+/* Hybrid Glass-Neumorphism (VisionOS / Apple Soft Frost) */
+.glass-neu-card {
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    8px 8px 24px rgba(160, 176, 196, 0.32), 
+    -8px -8px 24px rgba(255, 255, 255, 0.95),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-neu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    12px 12px 30px rgba(13, 148, 136, 0.18), 
+    -10px -10px 26px rgba(255, 255, 255, 1),
+    inset 0 1px 3px rgba(255, 255, 255, 1);
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+.glass-neu-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    12px 12px 32px rgba(160, 176, 196, 0.32), 
+    -12px -12px 32px rgba(255, 255, 255, 0.95),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 .text-gradient {

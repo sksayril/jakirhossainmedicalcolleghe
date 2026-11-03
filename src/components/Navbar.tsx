@@ -252,25 +252,26 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
 
           {/* Action Buttons */}
           <div className="hidden sm:flex items-center gap-2.5">
-            {/* Search Trigger Button */}
+            {/* Search Trigger Button with Neumorphism */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="p-2 rounded-xl text-slate-600 hover:text-teal-700 hover:bg-slate-100 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer border border-slate-200/80"
+              className="p-2 px-3 rounded-xl neu-button text-slate-700 hover:text-teal-800 transition-all flex items-center gap-2 text-xs font-semibold cursor-pointer border border-white/80"
               title="Search website (Ctrl+K)"
             >
-              <Search className="w-4 h-4 text-teal-600" />
-              <span className="hidden lg:inline text-[11px] text-slate-400 font-mono">⌘K</span>
+              <Search className="w-3.5 h-3.5 text-teal-600" />
+              <span className="text-[11px] text-slate-500 font-medium">Search...</span>
+              <span className="hidden lg:inline text-[10px] text-slate-400 font-mono bg-white/70 px-1 rounded neu-badge">⌘K</span>
             </button>
 
             <button
               onClick={onOpenEnquiry}
-              className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white shadow-md shadow-teal-600/20 hover:shadow-lg transition-all cursor-pointer"
+              className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white shadow-md shadow-teal-700/25 hover:shadow-lg transition-all cursor-pointer border border-teal-500/40"
             >
               Enquire Now
             </button>
             <Link
               href="/admissions"
-              className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md shadow-amber-500/20 hover:shadow-lg transition-all"
+              className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md shadow-amber-500/20 hover:shadow-lg transition-all border border-amber-400"
             >
               MBBS 2026
             </Link>

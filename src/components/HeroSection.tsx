@@ -128,33 +128,34 @@ export default function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
 
           {/* Right Column: Floating High-Contrast Glass Summary Card */}
           <div className="lg:col-span-5 hidden lg:block">
-            <div className="p-6 rounded-3xl border border-slate-700/80 bg-slate-950/90 shadow-2xl backdrop-blur-2xl text-white space-y-5">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="p-7 rounded-3xl border border-white/20 bg-slate-900/80 shadow-2xl backdrop-blur-2xl text-white space-y-5 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-36 h-36 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <span className="text-xs uppercase tracking-wider text-amber-400 font-extrabold block">
                     QUICK ADMISSION GUIDE
                   </span>
                   <h3 className="text-2xl font-black text-white mt-0.5">MBBS Batch 2026-27</h3>
                 </div>
-                <div className="p-3 bg-teal-500/20 rounded-2xl text-teal-300 border border-teal-500/40">
+                <div className="p-3 bg-teal-500/20 rounded-2xl text-teal-300 border border-teal-500/40 shadow-inner">
                   <GraduationCap className="w-7 h-7" />
                 </div>
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between shadow-inner">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between backdrop-blur-md">
                   <span className="text-slate-200 font-bold text-xs">Annual Approved Intake</span>
                   <span className="font-black text-teal-300 text-sm">100 / 150 Seats</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between shadow-inner">
-                  <span className="text-slate-200 font-bold text-xs">Admission Process</span>
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between backdrop-blur-md">
+                  <span className="text-slate-200 font-bold text-xs">Admission Pathway</span>
                   <span className="font-black text-amber-300 text-sm">NEET-UG & WBMCC</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between shadow-inner">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between backdrop-blur-md">
                   <span className="text-slate-200 font-bold text-xs">Hospital Bed Capacity</span>
                   <span className="font-black text-emerald-300 text-sm">350+ Beds Multi-Speciality</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between shadow-inner">
+                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between backdrop-blur-md">
                   <span className="text-slate-200 font-bold text-xs">Govt. Partnership</span>
                   <span className="font-black text-cyan-300 text-sm">PPP Mode (Govt. of WB)</span>
                 </div>
@@ -163,7 +164,7 @@ export default function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               <div className="pt-2">
                 <button
                   onClick={onOpenEnquiry}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-600 hover:to-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl shadow-amber-500/30 transition-all cursor-pointer hover:scale-[1.02]"
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl shadow-amber-500/25 transition-all cursor-pointer hover:scale-[1.02] border border-amber-300/40"
                 >
                   Request Counselling Call
                 </button>

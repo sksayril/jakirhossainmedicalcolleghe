@@ -133,47 +133,47 @@ export const LEADERSHIP: Record<string, LeaderMessage> = {
   chairman: {
     role: "Chairman & Founder",
     name: "Mr. Jakir Hossain",
-    image: "https://jhmcri.com/wp-content/uploads/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png",
-    quote: "Our mission is to bridge healthcare disparities in rural Bengal by grooming compassionate, competent doctors.",
+    image: "https://jhmcri.com/wp-content/uploads/2025/11/1-1.png",
+    quote: "Our mission is to build a modern centre of medical learning and deliver compassionate, accessible healthcare across Murshidabad and Bengal.",
     fullMessage: [
-      "Welcome to Jakir Hossain Medical College & Research Institute (JHMCRI), located in Miapur, Murshidabad, West Bengal. As the Chairman, it is my honor and responsibility to ensure that we build a strong foundation of medical education and accessible healthcare.",
-      "Our institution, established under the Shibham Education & Social Welfare Trust in PPP mode with the State Government of West Bengal, was conceived with a clear vision: to bring world-class healthcare infrastructure and high-quality medical education right to the people of Murshidabad and surrounding districts.",
-      "We are dedicated to providing our medical students with state-of-the-art laboratories, a vibrant multi-speciality teaching hospital, and continuous mentorship so they emerge as globally competitive, ethically grounded doctors."
+      "Welcome to Jakir Hossain Medical College & Research Institute (JHMCRI), located in Murshidabad, West Bengal. As the Chairman, it is my honor and responsibility to ensure that we build a strong foundation of medical education, ethical training, and community-centered healthcare.",
+      "Our commitment is to offer an MBBS programme backed by modern infrastructure, well-equipped laboratories, a central library, hostel and residential facilities, and above all, hands-on clinical exposure through our multi-speciality teaching hospital.",
+      "Established under the Shibham Education & Social Welfare Trust in PPP mode with the State Government of West Bengal, we believe that high-quality medical education should be accessible, disciplined, and dedicated to serving the healthcare needs of the community and nation."
     ]
   },
   president: {
     role: "President",
     name: "Dr. Dipak Kumar Das",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1.jpeg",
-    quote: "Education and health are the twin pillars of a thriving society. At JHMCRI, we empower students to lead that change.",
+    image: "https://jhmcri.com/wp-content/uploads/2025/11/2.png",
+    quote: "At JHMCRI, our vision is rooted in accessibility, quality education, and community health—especially for Murshidabad and nearby districts.",
     fullMessage: [
-      "At JHMCRI, our vision is rooted in accessibility, quality education, and community health—especially for Murshidabad and nearby districts. As President, I believe strongly in equal opportunity for every student who aspires to heal and serve.",
-      "We work hand-in-hand with our faculty, administrative boards, and the Department of Health & Family Welfare, Govt. of West Bengal, to ensure high academic standards and student welfare.",
-      "Our students benefit from immersive clinical exposure, research opportunities, and comprehensive student support cells including counseling and anti-ragging committees."
+      "At JHMCRI, our vision is rooted in accessibility, quality education and community health—especially for Murshidabad and nearby districts. As President, I believe strongly in equal opportunity for every student who aspires to become a doctor.",
+      "Our faculty of 250+ experienced professionals, combined with well-planned campus facilities, provide a supportive and nurturing learning environment.",
+      "We aim not only for academic excellence but also to cultivate empathy, ethical responsibility, and community consciousness in every student who walks through our doors."
     ]
   },
   principal: {
     role: "Dean & Principal",
     name: "Prof. (Dr.) Nirjhar Bhattacharya",
-    qualifications: "MBBS, MD",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
-    quote: "Medical education is both a science and an art of empathy. We foster excellence in diagnosis, research, and ethics.",
+    qualifications: "MBBS, MS (General Surgery)",
+    image: "https://jhmcri.com/wp-content/uploads/2025/11/3.png",
+    quote: "Medical education meets purpose, knowledge transforms into skill, and clinical training grows into compassion and responsibility.",
     fullMessage: [
-      "Dear Students and Aspirants, Welcome to Jakir Hossain Medical College & Research Institute (JHMCRI), Murshidabad, West Bengal—where medical education meets empathy, innovation, and clinical discipline.",
-      "Under the curriculum prescribed by the National Medical Commission (NMC) and The West Bengal University of Health Sciences (WBUHS), we follow Competency-Based Medical Education (CBME). Our students are introduced to clinical encounters early in their course to develop diagnostic acumen and professional communication.",
-      "With modern lecture theatres equipped with audio-visual systems, simulated skills labs, histology and anatomy dissection halls, and an extensive central library, we ensure a conducive learning atmosphere."
+      "Dear Students and Aspirants, Welcome to Jakir Hossain Medical College & Research Institute (JHMCRI), Murshidabad, West Bengal—where medical education meets purpose, knowledge transforms into skill, and clinical training grows into compassion and responsibility.",
+      "As the Dean & Principal, it is my responsibility to ensure that every MBBS student at Jakir Hossain Medical College receives the highest standard of academic rigor and clinical exposure under the NMC and WBUHS Competency-Based Medical Education (CBME) curriculum.",
+      "Our modern lecture theatres, advanced simulation laboratories, extensive dissection facilities, and active hospital wards ensure that students develop confidence, ethical acumen, and sound diagnostic thinking from day one."
     ]
   },
   superintendent: {
     role: "Medical Superintendent",
     name: "Prof. (Dr.) Naresh Shyamsunder Gurbani",
     qualifications: "MBBS, MD (Pathology)",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg",
-    quote: "Our teaching hospital provides students with hands-on clinical exposure while extending affordable care to thousands.",
+    image: "https://jhmcri.com/wp-content/uploads/2025/11/4.png",
+    quote: "Our hospital is an integral part of the MBBS programme, providing supervised, hands-on clinical exposure that complements classroom learning.",
     fullMessage: [
-      "As the Medical Superintendent of Jakir Hossain Medical College & Research Institute, I welcome students, parents, and visitors to our teaching hospital and clinical training facilities.",
-      "Our hospital operates around the clock with 24x7 Emergency & Trauma Care, Intensive Care Units (ICU, ICCU, NICU, PICU), state-of-the-art modular operation theatres, dialysis units, and a fully automated central diagnostic laboratory.",
-      "Our clinical departments manage an extensive outpatient footfall and inpatient census, giving medical students real-time exposure to a wide spectrum of acute and chronic pathological conditions under senior consultant supervision."
+      "As the Medical Superintendent of Jakir Hossain Medical College & Research Institute, I welcome students, parents and visitors to our teaching hospital and clinical training environment.",
+      "Our hospital is an integral part of the MBBS programme, providing supervised, hands-on clinical exposure that complements classroom learning. We aim to maintain high standards of patient care while ensuring that students observe, learn, and participate in clinical procedures under senior faculty guidance.",
+      "With 350+ teaching beds, 24x7 emergency and trauma resuscitation, fully equipped ICUs, modern modular operation theatres, and automated central diagnostic laboratories, we treat thousands of patients monthly across Bengal."
     ]
   }
 };
@@ -830,21 +830,201 @@ export const FAQS = [
   }
 ];
 
-export const GALLERY_IMAGES = [
+export interface StudentBatchInfo {
+  session: string;
+  batchName: string;
+  intake: number;
+  mode: string;
+  status: string;
+  description: string;
+  categories: { category: string; quota: string; seatAllocation: string }[];
+}
+
+export const STUDENT_BATCHES: StudentBatchInfo[] = [
   {
-    title: "Main Administrative & Hospital Building",
+    session: "2024–2025",
+    batchName: "1st MBBS Founding Batch",
+    intake: 100,
+    mode: "NEET-UG & WBMCC State Centralized Counselling",
+    status: "1st Professional MBBS Completed / 2nd Professional Ongoing",
+    description: "The founding batch of 100 MBBS students admitted strictly on merit through NEET-UG and WBMCC counseling, under Section-J of NMC Clause B.1.11.",
+    categories: [
+      { category: "State Government Quota", quota: "33% Seats", seatAllocation: "Merit-based via WBMCC" },
+      { category: "Management Quota", quota: "67% Seats", seatAllocation: "NEET-UG Qualified Counselling" }
+    ]
+  },
+  {
+    session: "2025–2026",
+    batchName: "2nd MBBS Batch",
+    intake: 100,
+    mode: "NEET-UG Merit Allotment via WBMCC",
+    status: "1st Professional MBBS Academic Session",
+    description: "Second annual batch of 100 MBBS students undergoing Competency-Based Medical Education (CBME), early clinical exposure, and practical dissection hall training.",
+    categories: [
+      { category: "State Government Quota", quota: "33% Seats", seatAllocation: "Merit-based via WBMCC" },
+      { category: "Management Quota", quota: "67% Seats", seatAllocation: "NEET-UG Qualified Counselling" }
+    ]
+  },
+  {
+    session: "2026–2027",
+    batchName: "3rd MBBS Batch (Current Admissions)",
+    intake: 100,
+    mode: "NEET-UG 2026 Qualified Candidates via WBMCC",
+    status: "Admissions & Allotment Active",
+    description: "Annual NMC approved intake open for qualified NEET-UG medical aspirants seeking admission under PPP mode with the Govt. of West Bengal.",
+    categories: [
+      { category: "State Government Quota", quota: "33% Seats", seatAllocation: "WBMCC Round 1/2/Mop-Up" },
+      { category: "Management Quota", quota: "67% Seats", seatAllocation: "Centralized State Counselling" }
+    ]
+  }
+];
+
+export const STUDENT_WELFARE_COMMITTEES = [
+  {
+    name: "Anti-Ragging Committee & Squad",
+    chairperson: "Prof. (Dr.) Nirjhar Bhattacharya (Dean & Principal)",
+    coChair: "Prof. (Dr.) Naresh S. Gurbani (Medical Superintendent)",
+    members: "Representatives of Local Administration (SDO/BDO), Sub-Divisional Police Officer (SDPO), Local Press, NGO Representatives, Senior Faculty, Parent Representatives, and Student Members",
+    coverage: "Strict 24x7 zero-tolerance anti-ragging vigilance across College campus, Boys & Girls Hostels, Canteen, Hospital Wards, and Transit points.",
+    helpline: "+91 9046258710 / 1800-180-5522 (National Anti-Ragging Toll Free)"
+  },
+  {
+    name: "Student Disciplinary Committee",
+    chairperson: "Dean & Principal",
+    coChair: "Academic Council",
+    members: "HOD Anatomy, HOD Physiology, HOD Biochemistry, HOD Pathology, Chief Hostel Warden",
+    coverage: "Upholding medical professional decorum, clinical attendance adherence, ethical behavior, and medical student code of conduct."
+  },
+  {
+    name: "Students Hostel & Mess Advisory Committee",
+    chairperson: "Hostel Superintendent & Chief Warden",
+    coChair: "Medical Superintendent",
+    members: "Faculty Wardens, Nutrition Specialist, Student Hostel Prefects (Boys & Girls Hostels)",
+    coverage: "Ensuring 24x7 security, hygienic nutritious multi-cuisine meal planning, gymnasium upkeep, high-speed WiFi, and peaceful study environments."
+  },
+  {
+    name: "College Cultural & Sports Committee",
+    chairperson: "Student Affairs Officer",
+    coChair: "Faculty Cultural In-Charge",
+    members: "Elected Student Coordinators, Sports Captains, Cultural Secretaries",
+    coverage: "Organizing Annual College Fest, Saraswati Puja, White Coat Ceremony, Inter-college Sports Tournaments, Health Camps, and Blood Donation Drives."
+  },
+  {
+    name: "College Counselling Committee & Mentorship Cell",
+    chairperson: "Prof. (Dr.) Naresh S. Gurbani (MS)",
+    coChair: "Clinical Psychologist",
+    members: "Senior Faculty Mentors, Student Welfare Officers",
+    coverage: "Confidential academic, personal, and stress counseling for all medical undergraduates to ensure a nurturing, stress-free medical education."
+  },
+  {
+    name: "Curriculum Committee & Student Feedback",
+    chairperson: "MEU Coordinator & Principal",
+    coChair: "All Heads of Departments (HODs)",
+    members: "Pre-clinical, Para-clinical & Clinical Professors, Student Academic Representatives",
+    coverage: "CBME curriculum delivery, clinical posting scheduling, Early Clinical Exposure (ECE), foundation course, and logbook reviews."
+  }
+];
+
+export const GALLERY_IMAGES = [
+  // Campus & Infrastructure (Direct from jhmcri.com)
+  {
+    title: "Main Multi-Speciality Hospital & Administrative Complex",
     src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
     category: "Campus"
   },
   {
-    title: "Modular Operation Theatres & Surgical Suite",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
-    category: "Hospital"
+    title: "Academic Block & Administrative Wings",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-14-at-10.59.03-885x1024.jpeg",
+    category: "Campus"
   },
   {
-    title: "24x7 Emergency & Trauma Care Unit",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg",
-    category: "Hospital"
+    title: "Grand Campus Entrance & Landscaped Lawns",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-14-at-11.34.12-1024x682.jpeg",
+    category: "Campus"
+  },
+  {
+    title: "Panoramic View of JHMCRI Medical Campus",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg",
+    category: "Campus"
+  },
+  {
+    title: "Medical Campus Infrastructure & Green Environment",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.23-PM.jpeg",
+    category: "Campus"
+  },
+  {
+    title: "Hospital Clinical Wing & Emergency Pavilion",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-e1764093336989-1024x843.jpeg",
+    category: "Campus"
+  },
+  {
+    title: "Teaching Hospital Ward & Patient Corridors",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg",
+    category: "Campus"
+  },
+
+  // Students & Campus Life (Direct from jhmcri.com)
+  {
+    title: "MBBS Students Bedside Clinical Training & Ward Rounds",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
+    category: "Students"
+  },
+  {
+    title: "MBBS Batch Interactive Case Study & Academic Discussion",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-1-300x203.jpeg",
+    category: "Students"
+  },
+  {
+    title: "White Coat Induction Ceremony & Hippocratic Oath",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
+    category: "Students"
+  },
+  {
+    title: "Dissection Hall Practical Anatomy Training Sessions",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
+    category: "Students"
+  },
+  {
+    title: "Medical Academic Seminar & Faculty Symposium",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-1-300x203.jpeg",
+    category: "Students"
+  },
+  {
+    title: "Central Library Silent Study & Medical Literature Research",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
+    category: "Students"
+  },
+  {
+    title: "Clinical Skills Demonstration by Senior Consultants",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-1-300x225.jpeg",
+    category: "Students"
+  },
+  {
+    title: "Medical Students Campus Interaction & Green Courtyards",
+    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-300x225.jpeg",
+    category: "Students"
+  },
+
+  // Academics & Laboratories (Direct from jhmcri.com)
+  {
+    title: "Central Medical Library & Digital Reading Arena",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
+    category: "Academics"
+  },
+  {
+    title: "High-Tech Practical Demonstration Lab & Dissection",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg",
+    category: "Academics"
+  },
+  {
+    title: "Pathology & Clinical Hematology Laboratory",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
+    category: "Laboratories"
+  },
+  {
+    title: "Air-Conditioned Smart Lecture Theatre with Audio-Visual Tech",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-1-1024x682.jpeg",
+    category: "Academics"
   },
   {
     title: "Fully Automated Central Diagnostic Laboratory",
@@ -852,43 +1032,72 @@ export const GALLERY_IMAGES = [
     category: "Laboratories"
   },
   {
-    title: "Digital Radio-Diagnosis & CT Scanning Suite",
+    title: "Diagnostic Microbiology & Serology Research Unit",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg",
+    category: "Laboratories"
+  },
+
+  // Hospital & Clinical Services (Direct from jhmcri.com)
+  {
+    title: "24x7 Emergency & Trauma Resuscitation Care",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg",
+    category: "Hospital"
+  },
+  {
+    title: "Modular Operation Theatres & Surgical Suites",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
+    category: "Hospital"
+  },
+  {
+    title: "24x7 Advanced Life Support (ALS) Ambulance Fleet",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/AMBULANCE-SERVICES-1024x683.jpg",
+    category: "Hospital"
+  },
+  {
+    title: "Digital Radio-Diagnosis, MRI & CT Scanning Suite",
     src: "https://jhmcri.com/wp-content/uploads/2025/11/physician-reviewing-mri-scan-x-ray-results-with-patient-medical-office-1024x576.jpg",
     category: "Hospital"
   },
+  {
+    title: "Outpatient Department (OPD) Specialist Consultations",
+    src: "https://jhmcri.com/wp-content/uploads/2026/09/medical-appointment-doctor-healthcare-40568-40568-scaled.jpg",
+    category: "Hospital"
+  },
+  {
+    title: "Intensive Care Units (ICU, ICCU, NICU, PICU)",
+    src: "https://jhmcri.com/wp-content/uploads/2026/01/pexels-photo-7579827-7579827-1024x683.jpg",
+    category: "Hospital"
+  },
+  {
+    title: "Inpatient General & Special Wards",
+    src: "https://jhmcri.com/wp-content/uploads/2026/06/pexels-photo-33845771-33845771-scaled.jpg",
+    category: "Hospital"
+  },
+  {
+    title: "Department of Paediatrics & Mother-Child Care",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/pexels-photo-5214994.jpeg",
+    category: "Hospital"
+  },
+  {
+    title: "JHMCRI Senior Consultant Doctors & Faculty Team",
+    src: "https://jhmcri.com/wp-content/uploads/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png",
+    category: "Hospital"
+  },
+
+  // Community & Outreach
   {
     title: "Rural Health Training Centre (RHTC)",
     src: "https://jhmcri.com/wp-content/uploads/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
     category: "Community"
   },
   {
-    title: "Dissection Hall & Anatomical Demonstrations",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
-    category: "Academics"
+    title: "Urban Health Training Centre (UHTC)",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/Urban-Health-Training-Centres-300x200.jpg",
+    category: "Community"
   },
   {
-    title: "Central Medical Library & Reading Hall",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg",
-    category: "Academics"
-  },
-  {
-    title: "Dedicated Paediatrics & Neonatal Care Ward",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x843.jpeg",
-    category: "Hospital"
-  },
-  {
-    title: "Advanced Ambulance Fleet & Emergency Response",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/AMBULANCE-SERVICES-1024x683.jpg",
-    category: "Hospital"
-  },
-  {
-    title: "Faculty Lecture Theatre with Audio-Visual Tech",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
-    category: "Academics"
-  },
-  {
-    title: "Student Residential Hostels & Green Courtyard",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg",
-    category: "Campus"
+    title: "Comprehensive Health Care Facilities & Free Camps",
+    src: "https://jhmcri.com/wp-content/uploads/2025/11/Health-Care-Facility-1-300x200.jpg",
+    category: "Community"
   }
 ];

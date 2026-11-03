@@ -69,33 +69,33 @@ export default function AboutPage() {
 
         {/* Vision & Mission Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="glass-card rounded-3xl p-8 border border-slate-200/80 bg-white shadow-xl space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center">
+          <div className="glass-neu-card rounded-3xl p-8 border border-white/95 space-y-4">
+            <div className="w-13 h-13 rounded-2xl neu-icon text-teal-700 flex items-center justify-center shadow-md">
               <Eye className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900">Our Vision</h3>
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Our Vision</h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              To emerge as a center of global distinction in medical education, patient-centric healthcare, and innovative research, addressing healthcare disparities and empowering aspiring doctors to serve with excellence and empathy.
+              To emerge as a center of academic and clinical excellence in medical education, patient-centric healthcare, and innovative research, addressing healthcare disparities and empowering aspiring doctors to serve with excellence, empathy, and ethical integrity.
             </p>
           </div>
 
-          <div className="glass-card rounded-3xl p-8 border border-slate-200/80 bg-white shadow-xl space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <div className="glass-neu-card rounded-3xl p-8 border border-white/95 space-y-4">
+            <div className="w-13 h-13 rounded-2xl neu-icon text-emerald-700 flex items-center justify-center shadow-md">
               <Target className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900">Our Mission</h3>
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Our Mission</h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Deliver evidence-based, competency-oriented medical pedagogy (CBME).</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>Deliver evidence-based, competency-oriented medical pedagogy (CBME) under WBUHS & NMC.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Provide 24x7 affordable tertiary clinical services to all segments of society.</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>Provide 24x7 affordable tertiary clinical services to all segments of society in Murshidabad and Bengal.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Foster a culture of biomedical research, ethical integrity, and community service.</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>Foster a culture of biomedical research, ethical integrity, and community public health awareness.</span>
               </li>
             </ul>
           </div>
@@ -104,8 +104,11 @@ export default function AboutPage() {
         {/* Leadership Directory Links */}
         <div className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h3 className="text-2xl font-bold text-slate-900">Leadership & Administration</h3>
-            <p className="text-xs text-slate-500">Meet the distinguished leaders and administrators shaping the institution</p>
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-800 neu-badge px-4 py-1.5 rounded-full">
+              Trust Stewardship & Deanery
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Leadership & Administration</h3>
+            <p className="text-xs sm:text-sm text-slate-500">Meet the distinguished leaders and administrators shaping the institution</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -113,19 +116,22 @@ export default function AboutPage() {
               <Link
                 key={key}
                 href={`/about/${key}`}
-                className="glass-card rounded-3xl p-5 border border-slate-200/80 bg-white shadow-md hover:border-teal-500 transition-all flex flex-col items-center text-center group"
+                className="glass-neu-card rounded-3xl p-6 border border-white/90 hover:border-teal-500 transition-all flex flex-col items-center text-center group"
               >
-                <div className="relative w-28 h-32 rounded-2xl overflow-hidden mb-4 shadow-md">
+                <div className="relative w-32 h-36 rounded-2xl overflow-hidden mb-4 neu-raised border-2 border-white/90 shadow-lg bg-gradient-to-b from-teal-50 to-slate-100">
                   <Image
-                    src={lead.image || 'https://jhmcri.com/wp-content/uploads/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png'}
+                    src={lead.image || 'https://jhmcri.com/wp-content/uploads/2025/11/1-1.png'}
                     alt={lead.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform"
+                    className="object-cover group-hover:scale-106 transition-transform duration-500"
                   />
                 </div>
-                <h4 className="font-bold text-sm text-slate-900 group-hover:text-teal-700">{lead.name}</h4>
-                <p className="text-xs text-teal-700 font-semibold">{lead.role}</p>
-                <span className="mt-3 text-[11px] font-bold text-slate-500 group-hover:text-teal-800 flex items-center gap-1">
+                <h4 className="font-bold text-sm text-slate-900 group-hover:text-teal-700 tracking-tight">{lead.name}</h4>
+                <p className="text-xs text-teal-700 font-semibold mt-0.5">{lead.role}</p>
+                {lead.qualifications && (
+                  <span className="text-[10px] text-slate-400 font-medium">{lead.qualifications}</span>
+                )}
+                <span className="mt-4 px-3 py-1 rounded-full neu-button text-[11px] font-bold text-slate-700 group-hover:text-teal-900 flex items-center gap-1">
                   Read Message <ChevronRight className="w-3 h-3" />
                 </span>
               </Link>

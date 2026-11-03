@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Compass, Sparkles, MapPin, CheckCircle2, ChevronRight, Eye, Layers } from 'lucide-react';
 import { GALLERY_IMAGES } from '@/data/siteData';
 
@@ -13,7 +14,7 @@ export default function VirtualTourNavigator() {
       title: "Main Hospital & Administrative Block",
       category: "Administrative & Reception",
       image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
-      desc: "Architecturally modern 5-storied academic and hospital building housing Dean's Secretariat, MS office, Central Registration, and specialty OPD suites.",
+      desc: "Architecturally modern academic and hospital building housing Dean's Secretariat, MS office, Central Registration, and specialty OPD suites.",
       highlights: ["Central Registration & Helpdesk", "Dean & Superintendent Offices", "Air-conditioned reception foyer", "Green landscaped entry plaza"]
     },
     {
@@ -57,30 +58,30 @@ export default function VirtualTourNavigator() {
 
   return (
     <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/90 bg-white/85 shadow-2xl backdrop-blur-2xl">
+      <div className="glass-neu-panel rounded-3xl p-6 sm:p-10 border border-white/95">
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-200">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider neu-badge text-teal-800 border border-white/80">
             <Compass className="w-3.5 h-3.5 text-teal-600 animate-spin" />
             <span>Virtual Campus & Hospital Tour</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Explore 30-Acre Modern Infrastructure
           </h2>
-          <p className="text-slate-600 text-sm leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Click across key campus zones to inspect our hospital blocks, modular operation theatres, smart lecture halls, and diagnostic laboratories.
           </p>
         </div>
 
         {/* Zone Buttons */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8">
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
           {zones.map((z, idx) => (
             <button
               key={z.title}
               onClick={() => setActiveZone(idx)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${
                 activeZone === idx
-                  ? 'bg-teal-700 text-white shadow-md shadow-teal-700/20 scale-105'
-                  : 'glass-panel bg-white text-slate-600 hover:text-slate-900'
+                  ? 'bg-gradient-to-r from-teal-700 to-teal-800 text-white shadow-lg shadow-teal-800/25 border-teal-600 scale-105'
+                  : 'neu-button text-slate-700 hover:text-teal-800'
               }`}
             >
               <span className={`w-2 h-2 rounded-full ${activeZone === idx ? 'bg-amber-300' : 'bg-slate-300'}`} />
@@ -93,25 +94,25 @@ export default function VirtualTourNavigator() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Main Visual Hotspot Image */}
           <div className="lg:col-span-7">
-            <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 group">
+            <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl neu-raised border-4 border-white/90 bg-slate-900 group">
               <Image
                 src={current.image}
                 alt={current.title}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
 
               {/* Floating Hotspot Tag */}
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/90 backdrop-blur-md text-teal-800 shadow-md flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-teal-900 shadow-md flex items-center gap-1.5 border border-white/80">
                   <MapPin className="w-3.5 h-3.5 text-teal-600" />
                   {current.category}
                 </span>
               </div>
 
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <h3 className="text-xl font-bold">{current.title}</h3>
+                <h3 className="text-xl font-bold tracking-tight">{current.title}</h3>
                 <p className="text-xs text-slate-200 mt-0.5 line-clamp-1">Jakir Hossain Medical College Campus, Murshidabad</p>
               </div>
             </div>
@@ -120,18 +121,18 @@ export default function VirtualTourNavigator() {
           {/* Details & Highlights */}
           <div className="lg:col-span-5 space-y-5">
             <div className="space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 neu-badge px-3 py-1 rounded-full">
                 Facility Breakdown
               </span>
-              <h3 className="text-2xl font-bold text-slate-900">{current.title}</h3>
+              <h3 className="text-2xl font-bold text-slate-900 tracking-tight">{current.title}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{current.desc}</p>
             </div>
 
-            <div className="space-y-2 pt-2 border-t border-slate-100">
+            <div className="space-y-2 pt-2 border-t border-slate-200/60">
               <span className="text-xs font-bold text-slate-800 block">Key Infrastructure Highlights:</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {current.highlights.map((h, i) => (
-                  <div key={i} className="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100 flex items-start gap-2">
+                  <div key={i} className="p-3 rounded-2xl neu-inset flex items-start gap-2 border border-slate-200/50">
                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
                     <span className="text-[11px] font-semibold text-teal-950 leading-tight">{h}</span>
                   </div>
@@ -140,13 +141,13 @@ export default function VirtualTourNavigator() {
             </div>
 
             <div className="pt-2 flex items-center gap-4">
-              <a
+              <Link
                 href="/gallery"
-                className="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center gap-1.5"
+                className="px-6 py-3 rounded-2xl neu-button text-slate-800 hover:text-teal-900 font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center gap-2"
               >
                 <span>View Full Photo Gallery</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </a>
+                <ChevronRight className="w-3.5 h-3.5 text-teal-600" />
+              </Link>
             </div>
           </div>
         </div>

@@ -57,14 +57,14 @@ export default function MandatoryDisclosuresPage() {
       />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-12">
-        <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/90 bg-white/85 shadow-2xl backdrop-blur-2xl space-y-8">
-          <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="p-3 bg-teal-100 text-teal-800 rounded-2xl">
-              <ShieldCheck className="w-6 h-6" />
+        <div className="glass-neu-panel rounded-3xl p-6 sm:p-10 border border-white/95 space-y-8">
+          <div className="flex items-center gap-3 border-b border-slate-200/60 pb-4">
+            <div className="p-3 rounded-2xl neu-icon text-teal-800">
+              <ShieldCheck className="w-6 h-6 text-teal-700" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-slate-900">Statutory Regulatory Filings</h2>
-              <p className="text-xs text-slate-500">Publicly accessible documents in compliance with National Medical Commission guidelines</p>
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Statutory Regulatory Filings & NMC Disclosures</h2>
+              <p className="text-xs text-slate-500 font-medium">Publicly accessible documents in compliance with National Medical Commission guidelines</p>
             </div>
           </div>
 
@@ -72,11 +72,11 @@ export default function MandatoryDisclosuresPage() {
             {disclosures.map((d, idx) => (
               <div
                 key={idx}
-                className="glass-card rounded-3xl p-6 border border-slate-200/80 bg-white shadow-md flex flex-col justify-between space-y-4"
+                className="glass-neu-card rounded-3xl p-6 border border-white/90 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 neu-badge px-2.5 py-0.5 rounded-full">
                       Document 0{idx + 1}
                     </span>
                     <FileText className="w-5 h-5 text-teal-600" />
@@ -85,13 +85,13 @@ export default function MandatoryDisclosuresPage() {
                   <p className="text-xs text-slate-600 leading-relaxed">{d.desc}</p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between">
                   <span className="text-[11px] text-slate-400 font-medium">Format: {d.size}</span>
                   <button
                     onClick={() => alert(`Downloading statutory document: ${d.title}`)}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl neu-button text-teal-900 text-xs font-bold transition-all cursor-pointer shadow-sm"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5 text-teal-700" />
                     <span>Download PDF</span>
                   </button>
                 </div>
