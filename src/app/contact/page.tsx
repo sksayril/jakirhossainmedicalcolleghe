@@ -12,10 +12,55 @@ import { SITE_INFO } from '@/data/siteData';
 export default function ContactPage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    course: 'MBBS Admission 2026',
+    message: '',
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setErrorMsg(null);
+
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          course: formData.course,
+          message: formData.message,
+          source: 'Contact Us Page',
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to send message.');
+      }
+
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        course: 'MBBS Admission 2026',
+        message: '',
+      });
+    } catch (err: any) {
+      console.error('Contact form error:', err);
+      setErrorMsg(err.message || 'Failed to submit. Please call our direct helpline.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -111,6 +156,8 @@ export default function ContactPage() {
                       type="text"
                       required
                       placeholder="e.g. Ramesh Ghosh"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none"
                     />
                   </div>
@@ -120,6 +167,8 @@ export default function ContactPage() {
                       type="tel"
                       required
                       placeholder="Mobile number"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none"
                     />
                   </div>
@@ -131,18 +180,24 @@ export default function ContactPage() {
                     <input
                       type="email"
                       placeholder="email@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">Purpose of Contact</label>
-                    <select className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none text-slate-700">
-                      <option>MBBS Admission 2026</option>
-                      <option>Hospital OPD / IPD Enquiry</option>
-                      <option>Doctor Consultation Appointment</option>
-                      <option>Academic Verification</option>
-                      <option>Career Opportunity</option>
-                      <option>Other Enquiry</option>
+                    <select
+                      value={formData.course}
+                      onChange={(e) => setFormData({ ...formData, course: e.target.value })}
+                      className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none text-slate-700"
+                    >
+                      <option value="MBBS Admission 2026">MBBS Admission 2026</option>
+                      <option value="Hospital OPD / IPD Enquiry">Hospital OPD / IPD Enquiry</option>
+                      <option value="Doctor Consultation Appointment">Doctor Consultation Appointment</option>
+                      <option value="Academic Verification">Academic Verification</option>
+                      <option value="Career Opportunity">Career Opportunity</option>
+                      <option value="Other Enquiry">Other Enquiry</option>
                     </select>
                   </div>
                 </div>
@@ -153,17 +208,26 @@ export default function ContactPage() {
                     rows={4}
                     required
                     placeholder="Write your query or message in detail..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/30 outline-none"
                   />
                 </div>
+
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                    {errorMsg}
+                  </div>
+                )}
 
                 <div className="pt-2 flex items-center justify-between">
                   <span className="text-[11px] text-slate-400">Response within 24 hours.</span>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold text-xs uppercase tracking-wider shadow-md flex items-center gap-2 cursor-pointer"
+                    disabled={loading}
+                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-70 transition-all"
                   >
-                    <span>Send Message</span>
+                    <span>{loading ? 'Sending...' : 'Send Message'}</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </div>

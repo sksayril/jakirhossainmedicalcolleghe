@@ -22,20 +22,42 @@ export default function EnquiryModal({ isOpen, onClose, defaultSubject = 'MBBS A
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMsg(null);
+
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          source: 'Admission Enquiry Modal',
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to submit enquiry.');
+      }
+
       setSubmitted(true);
-    }, 800);
+    } catch (err: any) {
+      console.error('Error submitting enquiry:', err);
+      setErrorMsg(err.message || 'Could not connect to server. Please try again or call our helpline.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrorMsg(null);
     setFormData({
       name: '',
       phone: '',
@@ -199,14 +221,20 @@ export default function EnquiryModal({ isOpen, onClose, defaultSubject = 'MBBS A
                 />
               </div>
 
+              {errorMsg && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                  {errorMsg}
+                </div>
+              )}
+
               <div className="pt-2 flex items-center justify-between">
                 <span className="text-[11px] text-slate-400">🔒 100% confidential. No spam.</span>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold text-sm shadow-md shadow-teal-600/20 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold text-sm shadow-md shadow-teal-600/20 transition-all cursor-pointer disabled:opacity-70"
                 >
-                  {loading ? 'Submitting...' : 'Submit Enquiry'}
+                  {loading ? 'Submitting to Database...' : 'Submit Enquiry'}
                   <Send className="w-4 h-4" />
                 </button>
               </div>

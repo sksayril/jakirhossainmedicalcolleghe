@@ -18,7 +18,11 @@ function walk(dir) {
 }
 
 const appDirs = walk('./src/app');
-const bases = ['./.next/server/app', './.next/types/app'];
+const bases = [
+  './.next/server/app',
+  './.next/types/app',
+  './.next/static/chunks/app',
+];
 
 for (const base of bases) {
   for (const ad of appDirs) {

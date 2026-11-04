@@ -278,6 +278,10 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
             <Link href="/contact" className="hover:text-teal-400">Campus Route Map</Link>
             <span>•</span>
             <Link href="/hospital/grievance-cell" className="hover:text-teal-400">Grievance Cell</Link>
+            <span>•</span>
+            <Link href="/admin" className="hover:text-amber-400 transition-colors flex items-center gap-1 font-semibold text-slate-400">
+              <span>Admin Portal</span>
+            </Link>
           </div>
         </div>
       </div>

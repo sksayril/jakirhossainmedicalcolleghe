@@ -20,16 +20,18 @@ import {
   HeartPulse,
   Award,
   Sparkles,
-  Search
+  Search,
+  AlertTriangle
 } from 'lucide-react';
 import { SITE_INFO, NOTICES } from '@/data/siteData';
 import SearchModal from '@/components/SearchModal';
 
 interface NavbarProps {
   onOpenEnquiry: () => void;
+  onOpenAdmissionNotice?: () => void;
 }
 
-export default function Navbar({ onOpenEnquiry }: NavbarProps) {
+export default function Navbar({ onOpenEnquiry, onOpenAdmissionNotice }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -127,16 +129,38 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
       {/* Top Urgent Notification Ticker & Contact Strip */}
       <div className="bg-gradient-to-r from-teal-950 via-slate-900 to-teal-950 text-white text-[11px] md:text-xs py-1.5 px-4 border-b border-teal-800/40">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
-          {/* Live Notice Marquee */}
+          {/* Live Notice Marquee with Fraud Alert Pop Trigger */}
           <div className="flex items-center gap-2 overflow-hidden w-full md:w-auto">
-            <span className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide shrink-0 border border-amber-500/40 animate-pulse">
-              <Sparkles className="w-3 h-3" />
-              LATEST UPDATE
-            </span>
+            {onOpenAdmissionNotice ? (
+              <button
+                type="button"
+                onClick={onOpenAdmissionNotice}
+                className="inline-flex items-center gap-1 bg-amber-500/25 hover:bg-amber-500/40 text-amber-300 px-2.5 py-0.5 rounded-full font-bold text-[10px] tracking-wide shrink-0 border border-amber-400/50 cursor-pointer transition-all animate-pulse"
+                title="Click to view Official MBBS Admission & Fraud Alert Notice"
+              >
+                <AlertTriangle className="w-3 h-3 text-amber-400" />
+                <span>FRAUD ALERT</span>
+              </button>
+            ) : (
+              <span className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide shrink-0 border border-amber-500/40 animate-pulse">
+                <Sparkles className="w-3 h-3" />
+                LATEST UPDATE
+              </span>
+            )}
             <div className="truncate text-slate-200">
-              <Link href="/admissions" className="hover:text-teal-300 transition-colors">
-                {NOTICES[0].title}
-              </Link>
+              {onOpenAdmissionNotice ? (
+                <button
+                  type="button"
+                  onClick={onOpenAdmissionNotice}
+                  className="hover:text-amber-300 transition-colors text-left font-medium text-slate-200 text-[11px] md:text-xs truncate cursor-pointer"
+                >
+                  Beware of admission fraud • Official Admission Hotline: <strong className="text-amber-300 font-bold">+91 78658 44944</strong> (Click to view notice)
+                </button>
+              ) : (
+                <Link href="/admissions" className="hover:text-teal-300 transition-colors">
+                  {NOTICES[0].title}
+                </Link>
+              )}
             </div>
           </div>
 
@@ -344,6 +368,18 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
               ))}
 
               <div className="pt-4 mt-2 border-t border-slate-100 flex flex-col gap-2">
+                {onOpenAdmissionNotice && (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenAdmissionNotice();
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    <span>Official Fraud Warning Notice</span>
+                  </button>
+                )}
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
