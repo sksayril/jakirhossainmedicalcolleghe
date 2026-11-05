@@ -49,7 +49,9 @@ export default function EmergencyFloatingButton({ onOpenEnquiry }: EmergencyFloa
 
           {/* WhatsApp Direct Chat */}
           <a
-            href={`https://wa.me/919652418407?text=Hello%20Jakir%20Hossain%20Medical%20College,%20I%20would%20like%20to%20know%20about%20MBBS%20Admission%20and%20Facilities.`}
+            href={`https://wa.me/917865844944?text=${encodeURIComponent(
+              'Hello Jakir Hossain Medical College & Research Institute, I would like to know about MBBS Admission 2026 and Fee Structure.'
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 hover:bg-emerald-700 transition-all font-medium text-xs"
@@ -59,7 +61,7 @@ export default function EmergencyFloatingButton({ onOpenEnquiry }: EmergencyFloa
             </div>
             <div className="text-left">
               <span className="block font-bold">WhatsApp Support</span>
-              <span className="text-[10px] text-emerald-100">Instant Chat Available</span>
+              <span className="text-[10px] text-emerald-100">+91 78658 44944</span>
             </div>
           </a>
         </div>

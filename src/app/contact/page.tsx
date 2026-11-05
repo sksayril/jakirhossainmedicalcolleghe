@@ -91,10 +91,11 @@ export default function ContactPage() {
             <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
               <Phone className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-base text-slate-900">Phone & Helpline</h3>
+            <h3 className="font-bold text-base text-slate-900">Phone &amp; Helplines</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Direct Helpline: <a href={`tel:${SITE_INFO.phone}`} className="font-bold text-teal-700">{SITE_INFO.phone}</a><br />
-              Alternate: {SITE_INFO.altPhone}
+              Helpline 1: <a href="tel:+917865844944" className="font-bold text-teal-700">+91 78658 44944</a><br />
+              Helpline 2: <a href="tel:+918918013910" className="font-bold text-teal-700">+91 89180 13910</a><br />
+              President Desk: <a href="tel:+919475153777" className="font-bold text-amber-700">+91 94751 53777</a>
             </p>
           </div>
 
@@ -104,8 +105,8 @@ export default function ContactPage() {
             </div>
             <h3 className="font-bold text-base text-slate-900">Official Email</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              General: <a href={`mailto:${SITE_INFO.email}`} className="font-bold text-teal-700">{SITE_INFO.email}</a><br />
-              Admissions: {SITE_INFO.admissionsEmail}
+              Official: <a href="mailto:shibhameducation.official@gmail.com" className="font-bold text-teal-700 break-all">shibhameducation.official@gmail.com</a><br />
+              Shibham Education &amp; Social Welfare Trust
             </p>
           </div>
 

@@ -87,11 +87,15 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
                 <Phone className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{SITE_INFO.phone} / {SITE_INFO.altPhone}</span>
+                <span>Helplines: {SITE_INFO.phone} / {SITE_INFO.altPhone}</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-slate-300">
+                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>President: {SITE_INFO.presidentPhone}</span>
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
                 <Mail className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{SITE_INFO.email}</span>
+                <span className="break-all">{SITE_INFO.email}</span>
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
                 <Clock className="w-4 h-4 text-teal-400 shrink-0" />

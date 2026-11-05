@@ -11,11 +11,10 @@ import {
   Copy,
   Check,
   AlertTriangle,
-  Sparkles,
   GraduationCap,
   ShieldCheck,
-  HeartPulse,
-  Award
+  Mail,
+  UserCheck
 } from 'lucide-react';
 import { SITE_INFO } from '@/data/siteData';
 
@@ -26,14 +25,40 @@ interface AdmissionNoticeModalProps {
 
 export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: AdmissionNoticeModalProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [copied, setCopied] = useState<boolean>(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [animationStage, setAnimationStage] = useState<'flying' | 'assembled'>('flying');
 
-  const OFFICIAL_PHONE = '+91 78658 44944';
-  const RAW_PHONE = '917865844944';
+  const CONTACTS = [
+    {
+      id: 'help1',
+      label: 'Admission Helpline 1',
+      phone: '+91 78658 44944',
+      raw: '917865844944',
+      badge: 'Helpline',
+      color: 'teal'
+    },
+    {
+      id: 'help2',
+      label: 'Admission Helpline 2',
+      phone: '+91 89180 13910',
+      raw: '918918013910',
+      badge: 'Helpline',
+      color: 'blue'
+    },
+    {
+      id: 'pres',
+      label: 'President Desk / Mob',
+      phone: '+91 94751 53777',
+      raw: '919475153777',
+      badge: 'President',
+      color: 'amber'
+    }
+  ];
+
+  const OFFICIAL_EMAIL = 'shibhameducation.official@gmail.com';
 
   useEffect(() => {
-    // If explicitly forced open (e.g. from ticker click)
+    // If explicitly forced open (e.g. from ticker or external prop)
     if (forceOpen) {
       setIsOpen(true);
       setAnimationStage('flying');
@@ -41,29 +66,38 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
       return () => clearTimeout(timer);
     }
 
-    // Check first-time visit in sessionStorage
-    const hasSeenNotice = sessionStorage.getItem('jhmcri_mbbs_notice_seen');
-    if (!hasSeenNotice) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-        setAnimationStage('flying');
-        const assembleTimer = setTimeout(() => setAnimationStage('assembled'), 900);
-        return () => clearTimeout(assembleTimer);
-      }, 1000); // 1s pleasant delay after page loads
-      return () => clearTimeout(timer);
-    }
+    // Auto-open on website visit after a pleasant delay
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+      setAnimationStage('flying');
+      const assembleTimer = setTimeout(() => setAnimationStage('assembled'), 900);
+      return () => clearTimeout(assembleTimer);
+    }, 850);
+
+    return () => clearTimeout(timer);
   }, [forceOpen]);
 
+  // Global window event listener to trigger modal from any page
+  useEffect(() => {
+    const handleGlobalOpen = () => {
+      setIsOpen(true);
+      setAnimationStage('flying');
+      setTimeout(() => setAnimationStage('assembled'), 900);
+    };
+
+    window.addEventListener('open-admission-notice', handleGlobalOpen);
+    return () => window.removeEventListener('open-admission-notice', handleGlobalOpen);
+  }, []);
+
   const handleClose = () => {
-    sessionStorage.setItem('jhmcri_mbbs_notice_seen', 'true');
     setIsOpen(false);
     if (onCloseExternal) onCloseExternal();
   };
 
-  const handleCopyNumber = () => {
-    navigator.clipboard.writeText(OFFICIAL_PHONE);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopy = (key: string, text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2500);
   };
 
   if (!isOpen) return null;
@@ -179,7 +213,7 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
         </div>
 
         {/* ======================================================== */}
-        {/* MAIN POPUP MODAL CARD (Matches image exactly + Enhanced) */}
+        {/* MAIN POPUP MODAL CARD (Matches image layout exactly)     */}
         {/* ======================================================== */}
         <motion.div
           initial={{ scale: 0.45, opacity: 0, y: 70, rotateX: 20 }}
@@ -191,7 +225,7 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
             stiffness: 280,
             mass: 0.95
           }}
-          className="relative w-full max-w-lg my-auto rounded-[32px] p-6 sm:p-8 bg-white/95 border-2 border-white shadow-2xl backdrop-blur-2xl z-20 text-slate-900 overflow-hidden"
+          className="relative w-full max-w-lg my-auto rounded-[32px] p-5 sm:p-7 bg-white/95 border-2 border-white shadow-2xl backdrop-blur-2xl z-20 text-slate-900 overflow-hidden max-h-[92vh] overflow-y-auto"
           style={{
             boxShadow:
               '0 25px 60px -15px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 2px 4px rgba(255, 255, 255, 1)'
@@ -203,20 +237,20 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
           {/* Close Button at Top Right */}
           <button
             onClick={handleClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-all cursor-pointer z-30 shadow-sm border border-slate-200"
+            className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-all cursor-pointer z-30 shadow-sm border border-slate-200"
             aria-label="Close Notice"
           >
             <X className="w-5 h-5" />
           </button>
 
           {/* Modal Content Column */}
-          <div className="flex flex-col items-center text-center space-y-4 pt-1">
+          <div className="flex flex-col items-center text-center space-y-3 pt-1">
             {/* 1. Official Logo */}
             <motion.div
               initial={{ opacity: 0, y: -20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="relative h-12 sm:h-14 w-auto aspect-[312/67] max-w-[260px] flex items-center justify-center"
+              className="relative h-12 sm:h-13 w-auto aspect-[312/67] max-w-[250px] flex items-center justify-center"
             >
               <Image
                 src={SITE_INFO.logo}
@@ -224,7 +258,7 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
                 fill
                 priority
                 className="object-contain"
-                sizes="260px"
+                sizes="250px"
               />
             </motion.div>
 
@@ -233,12 +267,12 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.4 }}
-              className="space-y-1"
+              className="space-y-0.5"
             >
-              <h2 className="text-2xl sm:text-3xl font-black text-[#1a2b49] tracking-tight leading-snug">
+              <h2 className="text-xl sm:text-2xl font-black text-[#1a2b49] tracking-tight leading-snug">
                 MBBS Admission Notice
               </h2>
-              <p className="text-xs sm:text-sm font-semibold text-[#486284]">
+              <p className="text-xs font-semibold text-[#486284]">
                 Official Admission Communication
               </p>
             </motion.div>
@@ -248,7 +282,7 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4, duration: 0.4 }}
-              className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium px-2"
+              className="text-xs sm:text-[12.5px] text-slate-700 leading-relaxed font-medium px-2"
             >
               Jakir Hossain Medical College &amp; Research Institute does{' '}
               <strong className="text-slate-950 font-extrabold uppercase">NOT</strong> authorize any agents or
@@ -260,29 +294,29 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
               initial={{ opacity: 0, scale: 0.92, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.45 }}
-              className="w-full rounded-2xl bg-[#fef5ec] border border-[#fcd8b8] p-4 sm:p-5 text-left shadow-sm space-y-3"
+              className="w-full rounded-2xl bg-[#fef5ec] border border-[#fcd8b8] p-3.5 sm:p-4 text-left shadow-sm space-y-2.5"
             >
               {/* Alert Header */}
               <div className="flex items-center gap-2 text-[#c25e19]">
                 <div className="p-1.5 rounded-lg bg-[#fde3ca] text-[#c25e19]">
-                  <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-[#c25e19]" />
+                  <AlertTriangle className="w-4 h-4 text-[#c25e19]" />
                 </div>
-                <h3 className="text-sm sm:text-base font-black text-[#b45309] tracking-tight">
+                <h3 className="text-xs sm:text-sm font-black text-[#b45309] tracking-tight">
                   Important: Beware of Admission Fraud
                 </h3>
               </div>
 
               {/* Bullet Points */}
-              <ul className="space-y-2 text-xs sm:text-[12.5px] text-[#78350f] font-medium leading-relaxed pl-1">
-                <li className="flex items-start gap-2.5">
+              <ul className="space-y-1.5 text-xs text-[#78350f] font-medium leading-relaxed pl-1">
+                <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] mt-1.5 shrink-0" />
                   <span>Do not trust calls from unknown or unsolicited numbers.</span>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] mt-1.5 shrink-0" />
                   <span>Do not make payments through unofficial channels.</span>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] mt-1.5 shrink-0" />
                   <span>The institute is not responsible for third-party transactions.</span>
                 </li>
@@ -294,86 +328,102 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6, duration: 0.4 }}
-              className="text-xs sm:text-[12.5px] text-slate-700 leading-normal font-medium px-2"
+              className="text-xs text-slate-700 leading-normal font-medium px-2"
             >
               Any request for payment outside official contacts should be treated as{' '}
               <strong className="text-slate-950 font-bold">unauthorized and fraudulent</strong>.
             </motion.p>
 
-            {/* 6. Light Blue / Slate Box: Official Contact Number */}
+            {/* 6. Light Blue / Slate Box: Official Contact Numbers (Matches Reference Image with 3 entries) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.45 }}
-              className="w-full rounded-2xl bg-[#edf4fb] border border-[#d6e4f3] p-4 sm:p-5 text-center shadow-sm space-y-3"
+              className="w-full rounded-2xl bg-[#edf4fb] border border-[#d6e4f3] p-3.5 sm:p-4 text-center shadow-sm space-y-2.5"
             >
-              <h4 className="text-base sm:text-lg font-black text-[#1a2b49] tracking-tight">
-                Official Contact Number
+              <h4 className="text-sm sm:text-base font-black text-[#1a2b49] tracking-tight">
+                Official Contact Numbers
               </h4>
 
-              {/* ONLY ONE OFFICIAL NUMBER: +91 78658 44944 */}
-              <div className="relative group">
-                <a
-                  href={`tel:${OFFICIAL_PHONE.replace(/\s+/g, '')}`}
-                  className="w-full py-3.5 px-4 rounded-xl bg-white border border-slate-200/90 hover:border-teal-500 shadow-md hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer group-hover:scale-[1.01]"
-                  style={{
-                    boxShadow: '4px 4px 12px rgba(160, 175, 195, 0.25), -4px -4px 12px rgba(255, 255, 255, 0.95)'
-                  }}
-                >
-                  <div className="w-9 h-9 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 border border-teal-200 group-hover:bg-teal-600 group-hover:text-white transition-colors">
-                    <PhoneCall className="w-4 h-4 animate-pulse" />
+              {/* 3 Contact Entries */}
+              <div className="space-y-2">
+                {CONTACTS.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center gap-2.5 text-left">
+                      <div className="w-8 h-8 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 border border-teal-200">
+                        {item.id === 'pres' ? <UserCheck className="w-4 h-4" /> : <PhoneCall className="w-4 h-4" />}
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                          {item.label}
+                        </span>
+                        <a
+                          href={`tel:${item.phone.replace(/\s+/g, '')}`}
+                          className="text-sm sm:text-base font-black text-[#1a2b49] font-mono hover:text-teal-700 transition-colors"
+                        >
+                          {item.phone}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end">
+                      <a
+                        href={`tel:${item.phone.replace(/\s+/g, '')}`}
+                        className="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm"
+                        title={`Call ${item.label}`}
+                      >
+                        <PhoneCall className="w-3 h-3" />
+                        <span>Call</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/${item.raw}?text=${encodeURIComponent(
+                          `Hello Jakir Hossain Medical College & Research Institute (${item.label}), I am enquiring regarding MBBS Admission 2026.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm"
+                        title={`WhatsApp ${item.label}`}
+                      >
+                        <MessageCircle className="w-3 h-3" />
+                        <span>WhatsApp</span>
+                      </a>
+                      <button
+                        onClick={() => handleCopy(item.id, item.phone)}
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] cursor-pointer"
+                        title="Copy Number"
+                      >
+                        {copiedKey === item.id ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </div>
                   </div>
-                  <span className="text-lg sm:text-xl font-black text-[#1a2b49] tracking-wider group-hover:text-teal-700 transition-colors font-mono">
-                    {OFFICIAL_PHONE}
-                  </span>
-                </a>
+                ))}
               </div>
 
-              {/* Quick Action Buttons (Call Now & WhatsApp) */}
-              <div className="grid grid-cols-2 gap-2 pt-1">
+              {/* Official Email Strip */}
+              <div className="pt-1 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+                <span className="text-[11px] font-semibold flex items-center gap-1">
+                  <Mail className="w-3.5 h-3.5 text-teal-600" />
+                  <span>Email:</span>
+                </span>
                 <a
-                  href={`tel:${OFFICIAL_PHONE.replace(/\s+/g, '')}`}
-                  className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-teal-700 to-teal-800 hover:from-teal-800 hover:to-teal-900 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md shadow-teal-800/20 transition-all hover:scale-[1.02]"
+                  href={`mailto:${OFFICIAL_EMAIL}`}
+                  className="font-bold text-teal-800 hover:underline text-[11px] truncate max-w-[260px]"
                 >
-                  <PhoneCall className="w-3.5 h-3.5" />
-                  <span>Call Directly</span>
-                </a>
-
-                <a
-                  href={`https://wa.me/${RAW_PHONE}?text=${encodeURIComponent(
-                    'Hello Jakir Hossain Medical College & Research Institute, I am enquiring about MBBS Admission 2026-27.'
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.02]"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>WhatsApp</span>
+                  {OFFICIAL_EMAIL}
                 </a>
               </div>
-
-              {/* Copy number helper */}
-              <button
-                onClick={handleCopyNumber}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-teal-700 pt-1 transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-emerald-700 font-bold">Phone number copied to clipboard!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3" />
-                    <span>Click to copy number: {OFFICIAL_PHONE}</span>
-                  </>
-                )}
-              </button>
             </motion.div>
 
             {/* 7. Footer Instruction */}
-            <p className="text-[11px] sm:text-xs text-slate-500 font-medium px-2 leading-tight">
-              For admission-related enquiries, contact the institute directly using the official number above.
+            <p className="text-[11px] text-slate-500 font-medium px-2 leading-tight">
+              For admission-related enquiries, contact the institute directly using the official numbers above.
             </p>
 
             {/* Acknowledge & Continue Button */}
@@ -391,4 +441,3 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
     </AnimatePresence>
   );
 }
-

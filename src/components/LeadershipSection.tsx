@@ -110,6 +110,15 @@ export default function LeadershipSection() {
                 {activeLeader.qualifications && (
                   <p className="text-[11px] text-slate-500 font-semibold mt-0.5">{activeLeader.qualifications}</p>
                 )}
+                {activeLeader.contact && (
+                  <a
+                    href={`tel:${activeLeader.contact.replace(/\s+/g, '')}`}
+                    className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold hover:bg-amber-100 transition-colors"
+                  >
+                    <Phone className="w-3 h-3 text-amber-600" />
+                    <span>Mob: {activeLeader.contact}</span>
+                  </a>
+                )}
               </div>
 
               {/* Leader Message Body */}

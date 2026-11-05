@@ -159,7 +159,9 @@ export default function MobileAppNavBar({ onOpenEnquiry, onOpenSearch }: MobileA
 
               {/* WhatsApp Support */}
               <a
-                href={`https://wa.me/919652418407?text=Hello%20Jakir%20Hossain%20Medical%20College,%20I%20need%20assistance.`}
+                href={`https://wa.me/917865844944?text=${encodeURIComponent(
+                  'Hello Jakir Hossain Medical College & Research Institute, I need assistance regarding MBBS Admission.'
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3.5 rounded-2xl bg-emerald-50 text-emerald-900 border border-emerald-200 flex flex-col justify-between h-24 active:scale-98 transition-transform"
@@ -168,8 +170,8 @@ export default function MobileAppNavBar({ onOpenEnquiry, onOpenSearch }: MobileA
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="block font-bold">WhatsApp Chat</span>
-                  <span className="text-[10px] text-emerald-700 font-normal">Instant Reply</span>
+                  <span className="block font-bold">WhatsApp Support</span>
+                  <span className="text-[10px] text-emerald-700 font-normal">+91 78658 44944</span>
                 </div>
               </a>
 

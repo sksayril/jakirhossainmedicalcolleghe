@@ -5,6 +5,7 @@ export interface LeaderMessage {
   image?: string;
   quote: string;
   fullMessage: string[];
+  contact?: string;
 }
 
 export interface DepartmentItem {
@@ -45,11 +46,15 @@ export const SITE_INFO = {
   intake: "100/150 Annual MBBS Seats",
   address: "Vill + P.O.- Miapur, P.S. Raghunathganj, Dist. Murshidabad, Pin: 742235, West Bengal, India",
   phone: "+91 78658 44944",
-  altPhone: "+91 78658 44944",
-  admissionsPhone: "+91 78658 44944",
-  emergencyPhone: "+91 78658 44944 / 24x7 Emergency",
-  email: "info@jhmcri.com",
-  admissionsEmail: "admissions@jhmcri.com",
+  altPhone: "+91 89180 13910",
+  helpline1: "+91 78658 44944",
+  helpline2: "+91 89180 13910",
+  helplines: "+91 78658 44944 / +91 89180 13910",
+  presidentPhone: "+91 94751 53777",
+  admissionsPhone: "+91 78658 44944 / +91 89180 13910",
+  emergencyPhone: "+91 78658 44944 / +91 89180 13910 (24x7)",
+  email: "shibhameducation.official@gmail.com",
+  admissionsEmail: "shibhameducation.official@gmail.com",
   website: "https://jhmcri.com",
   logo: "https://jhmcri.com/wp-content/uploads/2026/05/main-logo-removebg-preview-1-768x165-1.png",
   hospitalBeds: "350+ Teaching Beds",
@@ -145,6 +150,7 @@ export const LEADERSHIP: Record<string, LeaderMessage> = {
   president: {
     role: "President",
     name: "Dr. Dipak Kumar Das",
+    contact: "+91 94751 53777",
     image: "https://jhmcri.com/wp-content/uploads/2025/11/2.png",
     quote: "At JHMCRI, our vision is rooted in accessibility, quality education, and community health—especially for Murshidabad and nearby districts.",
     fullMessage: [

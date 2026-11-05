@@ -63,6 +63,11 @@ export default function LeaderMessagePage() {
               {leader.qualifications && (
                 <p className="text-xs text-slate-500 font-semibold mt-1">{leader.qualifications}</p>
               )}
+              {leader.contact && (
+                <div className="mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold w-full text-center">
+                  Direct Mobile: <a href={`tel:${leader.contact.replace(/\s+/g, '')}`} className="text-amber-800 hover:underline">{leader.contact}</a>
+                </div>
+              )}
               <div className="mt-4 p-4 rounded-2xl neu-inset text-[11px] text-teal-900 text-left w-full space-y-1.5 border border-slate-200/50">
                 <span className="font-bold block text-teal-950">Institutional Affiliation:</span>
                 <span className="block leading-relaxed">{SITE_INFO.name}</span>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AdmissionNoticeModal from "@/components/AdmissionNoticeModal";
 
 export const metadata: Metadata = {
   title: "Jakir Hossain Medical College & Research Institute | MBBS Admissions West Bengal",
@@ -43,7 +44,10 @@ export default function RootLayout({
       lang="en"
       className="h-full antialiased scroll-smooth"
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <AdmissionNoticeModal />
+      </body>
     </html>
   );
 }

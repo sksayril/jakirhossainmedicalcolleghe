@@ -23,20 +23,15 @@ import Footer from '@/components/Footer';
 import EnquiryModal from '@/components/EnquiryModal';
 import SearchModal from '@/components/SearchModal';
 import EmergencyFloatingButton from '@/components/EmergencyFloatingButton';
-import AdmissionNoticeModal from '@/components/AdmissionNoticeModal';
 
 export default function HomePage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [admissionNoticeOpen, setAdmissionNoticeOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-700 selection:text-white relative pb-16 xl:pb-0">
       {/* Top Glass Navigation Bar with Search & Ticker */}
-      <Navbar
-        onOpenEnquiry={() => setEnquiryOpen(true)}
-        onOpenAdmissionNotice={() => setAdmissionNoticeOpen(true)}
-      />
+      <Navbar onOpenEnquiry={() => setEnquiryOpen(true)} />
 
       {/* App-like Mobile Story Highlights Bar */}
       <MobileStoryHighlights />
@@ -108,12 +103,6 @@ export default function HomePage() {
 
       {/* Global Search Modal */}
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-
-      {/* Official MBBS Admission Notice & Fraud Alert Popup Modal */}
-      <AdmissionNoticeModal
-        forceOpen={admissionNoticeOpen}
-        onCloseExternal={() => setAdmissionNoticeOpen(false)}
-      />
     </div>
   );
 }

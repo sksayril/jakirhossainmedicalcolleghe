@@ -52,6 +52,15 @@ export default function Navbar({ onOpenEnquiry, onOpenAdmissionNotice }: NavbarP
     setActiveDropdown(null);
   }, [pathname]);
 
+  const handleOpenNotice = () => {
+    if (onOpenAdmissionNotice) {
+      onOpenAdmissionNotice();
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('open-admission-notice'));
+    }
+  };
+
   const navLinks = [
     { name: 'Home', href: '/' },
     {
@@ -131,44 +140,35 @@ export default function Navbar({ onOpenEnquiry, onOpenAdmissionNotice }: NavbarP
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
           {/* Live Notice Marquee with Fraud Alert Pop Trigger */}
           <div className="flex items-center gap-2 overflow-hidden w-full md:w-auto">
-            {onOpenAdmissionNotice ? (
+            <button
+              type="button"
+              onClick={handleOpenNotice}
+              className="inline-flex items-center gap-1 bg-amber-500/25 hover:bg-amber-500/40 text-amber-300 px-2.5 py-0.5 rounded-full font-bold text-[10px] tracking-wide shrink-0 border border-amber-400/50 cursor-pointer transition-all animate-pulse"
+              title="Click to view Official MBBS Admission & Fraud Alert Notice"
+            >
+              <AlertTriangle className="w-3 h-3 text-amber-400" />
+              <span>FRAUD ALERT</span>
+            </button>
+            <div className="truncate text-slate-200">
               <button
                 type="button"
-                onClick={onOpenAdmissionNotice}
-                className="inline-flex items-center gap-1 bg-amber-500/25 hover:bg-amber-500/40 text-amber-300 px-2.5 py-0.5 rounded-full font-bold text-[10px] tracking-wide shrink-0 border border-amber-400/50 cursor-pointer transition-all animate-pulse"
-                title="Click to view Official MBBS Admission & Fraud Alert Notice"
+                onClick={handleOpenNotice}
+                className="hover:text-amber-300 transition-colors text-left font-medium text-slate-200 text-[11px] md:text-xs truncate cursor-pointer"
               >
-                <AlertTriangle className="w-3 h-3 text-amber-400" />
-                <span>FRAUD ALERT</span>
+                Beware of admission fraud • Helplines: <strong className="text-amber-300 font-bold">+91 78658 44944 / +91 89180 13910</strong> • President: <strong className="text-teal-300 font-bold">+91 94751 53777</strong> (Click to view notice)
               </button>
-            ) : (
-              <span className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide shrink-0 border border-amber-500/40 animate-pulse">
-                <Sparkles className="w-3 h-3" />
-                LATEST UPDATE
-              </span>
-            )}
-            <div className="truncate text-slate-200">
-              {onOpenAdmissionNotice ? (
-                <button
-                  type="button"
-                  onClick={onOpenAdmissionNotice}
-                  className="hover:text-amber-300 transition-colors text-left font-medium text-slate-200 text-[11px] md:text-xs truncate cursor-pointer"
-                >
-                  Beware of admission fraud • Official Admission Hotline: <strong className="text-amber-300 font-bold">+91 78658 44944</strong> (Click to view notice)
-                </button>
-              ) : (
-                <Link href="/admissions" className="hover:text-teal-300 transition-colors">
-                  {NOTICES[0].title}
-                </Link>
-              )}
             </div>
           </div>
 
           {/* Quick Contact & Credentials */}
-          <div className="hidden lg:flex items-center gap-5 shrink-0 text-slate-300">
-            <a href={`tel:${SITE_INFO.phone}`} className="flex items-center gap-1.5 hover:text-teal-300 transition-colors">
+          <div className="hidden lg:flex items-center gap-4 shrink-0 text-slate-300 text-[11px] xl:text-xs">
+            <a href={`tel:${SITE_INFO.phone}`} className="flex items-center gap-1.5 hover:text-teal-300 transition-colors" title="Admissions Helpline 1">
               <Phone className="w-3.5 h-3.5 text-teal-400" />
               <span>{SITE_INFO.phone}</span>
+            </a>
+            <a href={`tel:${SITE_INFO.altPhone}`} className="hidden xl:flex items-center gap-1.5 hover:text-teal-300 transition-colors" title="Admissions Helpline 2">
+              <Phone className="w-3.5 h-3.5 text-teal-400" />
+              <span>{SITE_INFO.altPhone}</span>
             </a>
             <a href={`mailto:${SITE_INFO.email}`} className="flex items-center gap-1.5 hover:text-teal-300 transition-colors">
               <Mail className="w-3.5 h-3.5 text-teal-400" />
@@ -368,33 +368,47 @@ export default function Navbar({ onOpenEnquiry, onOpenAdmissionNotice }: NavbarP
               ))}
 
               <div className="pt-4 mt-2 border-t border-slate-100 flex flex-col gap-2">
-                {onOpenAdmissionNotice && (
-                  <button
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onOpenAdmissionNotice();
-                    }}
-                    className="w-full py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    <span>Official Fraud Warning Notice</span>
-                  </button>
-                )}
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleOpenNotice();
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                >
+                  <AlertTriangle className="w-4 h-4 text-amber-600" />
+                  <span>Official Fraud Warning Notice</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenEnquiry();
                   }}
-                  className="w-full py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs uppercase tracking-wider text-center shadow-md"
+                  className="w-full py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs uppercase tracking-wider text-center shadow-md cursor-pointer"
                 >
                   Admission Enquiry Form
                 </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href="tel:+917865844944"
+                    className="py-2 px-2 rounded-xl bg-slate-900 text-white font-bold text-[11px] uppercase tracking-wider text-center flex items-center justify-center gap-1.5"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Helpline 1</span>
+                  </a>
+                  <a
+                    href="tel:+918918013910"
+                    className="py-2 px-2 rounded-xl bg-slate-900 text-white font-bold text-[11px] uppercase tracking-wider text-center flex items-center justify-center gap-1.5"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-teal-400" />
+                    <span>Helpline 2</span>
+                  </a>
+                </div>
                 <a
-                  href={`tel:${SITE_INFO.phone}`}
-                  className="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2"
+                  href="tel:+919475153777"
+                  className="w-full py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-900 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Call {SITE_INFO.phone}</span>
+                  <Phone className="w-3.5 h-3.5 text-amber-700" />
+                  <span>President Desk: +91 94751 53777</span>
                 </a>
               </div>
             </div>

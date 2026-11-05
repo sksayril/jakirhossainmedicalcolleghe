@@ -91,8 +91,12 @@ export default function EnquiryModal({ isOpen, onClose, defaultSubject = 'MBBS A
               Thank you, <strong className="text-slate-800">{formData.name || 'Aspirant'}</strong>. Our admission counseling team at Jakir Hossain Medical College & Research Institute will contact you shortly on <strong>{formData.phone}</strong>.
             </p>
             <div className="p-4 rounded-xl bg-teal-50/80 border border-teal-100 text-xs text-teal-800 space-y-1">
-              <p>For urgent admission assistance, call our direct helpline:</p>
-              <p className="font-semibold text-teal-900 text-sm">{SITE_INFO.phone}</p>
+              <p>For urgent admission assistance, call our official helplines:</p>
+              <p className="font-semibold text-teal-900 text-sm">
+                {SITE_INFO.phone} / {SITE_INFO.altPhone}
+              </p>
+              <p className="text-[11px] text-teal-700 font-medium">President Desk: {SITE_INFO.presidentPhone}</p>
+              <p className="text-[11px] text-teal-700 font-medium">Email: {SITE_INFO.email}</p>
             </div>
             <button
               onClick={handleReset}
