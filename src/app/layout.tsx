@@ -3,6 +3,7 @@ import "./globals.css";
 import AdmissionNoticeModal from "@/components/AdmissionNoticeModal";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jhmcri.com"),
   title: "Jakir Hossain Medical College & Research Institute | MBBS Admissions West Bengal",
   description: "Jakir Hossain Medical College & Research Institute (JHMCRI) in Miapur, Murshidabad is a premier medical college in West Bengal under PPP mode, offering NMC approved MBBS education, 350+ bed hospital, and advanced clinical training.",
   keywords: [
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "Jakir Hossain Medical College And Research Institute",
     images: [
       {
-        url: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
+        url: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
         width: 1024,
         height: 676,
         alt: "Jakir Hossain Medical College Campus",

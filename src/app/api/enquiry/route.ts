@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/mongodb';
+import { requireAdmin } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, phone, email, neetScore, state, course, message, source } = body;
+    const { name, phone, email, neetScore, state, course, message, source, status, notes } = body;
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -27,8 +28,8 @@ export async function POST(request: NextRequest) {
       course: course ? String(course).trim() : 'MBBS Program',
       message: message ? String(message).trim() : '',
       source: source || 'Admission Enquiry Form',
-      status: 'New', // New | Contacted | Follow-Up | Admitted | Closed
-      notes: '',
+      status: status || 'New', // New | Contacted | Follow-Up | Admitted | Closed
+      notes: notes ? String(notes).trim() : '',
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -43,13 +44,14 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const details = error instanceof Error ? error.message : 'Database error';
     console.error('Error saving enquiry to MongoDB:', error);
     return NextResponse.json(
       {
         success: false,
         error: 'Failed to submit enquiry. Please call our direct helpline.',
-        details: error?.message || 'Database error',
+        details,
       },
       { status: 500 }
     );
@@ -57,6 +59,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  const { errorResponse } = await requireAdmin(request);
+  if (errorResponse) return errorResponse;
+
   try {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search')?.trim() || '';
@@ -66,7 +71,7 @@ export async function GET(request: NextRequest) {
     const db = await getDatabase();
     const collection = db.collection('enquiries');
 
-    const query: any = {};
+    const query: Record<string, unknown> = {};
 
     if (status && status !== 'All') {
       query.status = status;
@@ -114,13 +119,14 @@ export async function GET(request: NextRequest) {
       },
       enquiries: sanitized,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const details = error instanceof Error ? error.message : 'Database connection error';
     console.error('Error fetching enquiries from MongoDB:', error);
     return NextResponse.json(
       {
         success: false,
         error: 'Failed to fetch enquiries.',
-        details: error?.message || 'Database connection error',
+        details,
         enquiries: [],
       },
       { status: 500 }

@@ -13,32 +13,32 @@ export default function StudentStories() {
   const studentGallery = [
     {
       title: "Bedside Clinical Training & Ward Rounds",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
       tag: "Clinical Postings"
     },
     {
       title: "White Coat Ceremony & Hippocratic Oath",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
       tag: "Induction"
     },
     {
       title: "Dissection Hall Hands-on Anatomy",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
       tag: "Pre-Clinical Lab"
     },
     {
       title: "MBBS Batch Interactive Case Study Session",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-1-300x203.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-1-300x203.jpeg",
       tag: "Lecture Theatre"
     },
     {
       title: "Central Library Medical Literature Review",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
       tag: "Research & Study"
     },
     {
       title: "Campus Interaction & Peer Collaboration",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-300x225.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-300x225.jpeg",
       tag: "Campus Life"
     }
   ];
@@ -48,7 +48,7 @@ export default function StudentStories() {
       name: "Siddhartha Mukherjee",
       role: "MBBS Student (Founding Batch 2024-25)",
       badge: "Clinical Rotations & Hospital Postings",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
       quote: "The bedside teaching and direct patient interaction at JHMCRI teaching hospital give us immense clinical confidence. Our professors and HODs guide us step-by-step through every clinical case with patient-centric compassion.",
       location: "Kolkata, West Bengal",
       neetScore: "NEET Qualified (State Merit Allotment)"
@@ -57,7 +57,7 @@ export default function StudentStories() {
       name: "Ananya Banerjee",
       role: "MBBS Student (Batch 2025-26)",
       badge: "Hostel & Central Library",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
       quote: "Campus living is peaceful, safe, and academically stimulating. Having 24/7 library reading rooms, high-speed WiFi, nutritious dining mess, and clean hostel blocks makes medical school focused and enjoyable.",
       location: "Murshidabad, West Bengal",
       neetScore: "NEET Qualified (WBMCC Allotted)"
@@ -66,7 +66,7 @@ export default function StudentStories() {
       name: "Tanmay Roy",
       role: "MBBS Student (Batch 2024-25)",
       badge: "Dissection Hall & Practical Labs",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
       quote: "Our Anatomy Dissection Hall and Biochemistry laboratories are equipped with modern instruments and specimen models. The smart AV lecture theatres make complex clinical physiology intuitive to grasp.",
       location: "Siliguri, West Bengal",
       neetScore: "NEET Qualified (WBMCC State Quota)"
@@ -75,7 +75,7 @@ export default function StudentStories() {
       name: "Pooja Mondal",
       role: "MBBS Student (Batch 2025-26)",
       badge: "White Coat Induction & Mentorship",
-      image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
+      image: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
       quote: "The White Coat Ceremony was a deeply inspiring milestone. The faculty mentorship program assigns each small group of students to a dedicated doctor mentor who guides us academically and personally.",
       location: "Malda, West Bengal",
       neetScore: "NEET Qualified (SVMCM Scholarship Recipient)"

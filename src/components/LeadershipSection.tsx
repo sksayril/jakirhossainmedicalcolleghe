@@ -97,7 +97,7 @@ export default function LeadershipSection() {
               <div className="md:col-span-5 flex flex-col items-center text-center">
                 <div className="relative w-48 h-56 sm:w-56 sm:h-64 rounded-3xl overflow-hidden shadow-2xl neu-raised border-4 border-white/90 bg-gradient-to-b from-teal-50 to-slate-100">
                   <Image
-                    src={activeLeader.image || 'https://jhmcri.com/wp-content/uploads/2025/11/1-1.png'}
+                    src={activeLeader.image || '/images/2025/11/1-1.png'}
                     alt={activeLeader.name}
                     fill
                     className="object-cover object-top"

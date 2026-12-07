@@ -294,6 +294,13 @@ export default function Navbar({ onOpenEnquiry, onOpenAdmissionNotice }: NavbarP
               Enquire Now
             </button>
             <Link
+              href="/student/portal"
+              className="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-all flex items-center gap-1.5 border border-slate-700"
+            >
+              <GraduationCap className="w-3.5 h-3.5 text-teal-400" />
+              <span>Student Portal</span>
+            </Link>
+            <Link
               href="/admissions"
               className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md shadow-amber-500/20 hover:shadow-lg transition-all border border-amber-400"
             >
@@ -378,6 +385,14 @@ export default function Navbar({ onOpenEnquiry, onOpenAdmissionNotice }: NavbarP
                   <AlertTriangle className="w-4 h-4 text-amber-600" />
                   <span>Official Fraud Warning Notice</span>
                 </button>
+                <Link
+                  href="/student/portal"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center shadow-md flex items-center justify-center gap-2"
+                >
+                  <GraduationCap className="w-4 h-4 text-teal-400" />
+                  <span>Student Portal Login</span>
+                </Link>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);

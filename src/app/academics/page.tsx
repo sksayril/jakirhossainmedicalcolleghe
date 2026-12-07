@@ -63,7 +63,7 @@ export default function AcademicsPage() {
           <div className="lg:col-span-6">
             <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <Image
-                src="https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg"
+                src="/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg"
                 alt="Medical College Lecture Theatre"
                 fill
                 className="object-cover"

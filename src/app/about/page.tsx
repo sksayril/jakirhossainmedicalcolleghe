@@ -58,7 +58,7 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <Image
-                src="https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg"
+                src="/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg"
                 alt="Jakir Hossain Medical College Campus"
                 fill
                 className="object-cover"
@@ -120,7 +120,7 @@ export default function AboutPage() {
               >
                 <div className="relative w-32 h-36 rounded-2xl overflow-hidden mb-4 neu-raised border-2 border-white/90 shadow-lg bg-gradient-to-b from-teal-50 to-slate-100">
                   <Image
-                    src={lead.image || 'https://jhmcri.com/wp-content/uploads/2025/11/1-1.png'}
+                    src={lead.image || '/images/2025/11/1-1.png'}
                     alt={lead.name}
                     fill
                     className="object-cover group-hover:scale-106 transition-transform duration-500"

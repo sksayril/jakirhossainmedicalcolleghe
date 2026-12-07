@@ -20,7 +20,7 @@ export default function BlogPage() {
       date: "September 2026",
       category: "Admissions & Counseling",
       author: "JHMCRI Academic Cell",
-      image: "https://jhmcri.com/wp-content/uploads/2026/01/pexels-photo-32213307-32213307-1024x683.jpg",
+      image: "/images/2026/01/pexels-photo-32213307-32213307-1024x683.jpg",
       excerpt: "A comprehensive roadmap explaining physics-chemistry-biology revision strategies, WBMCC state quota choices, and document verification readiness for prospective MBBS scholars."
     },
     {
@@ -29,7 +29,7 @@ export default function BlogPage() {
       date: "August 2026",
       category: "Medical Pedagogy",
       author: "Prof. Dr. S. K. Roy",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
       excerpt: "How the NMC CBME framework prioritizes clinical case encounters, early patient contact, communication ethics (AETCOM), and skill lab simulations over pure rote memorization."
     },
     {
@@ -38,7 +38,7 @@ export default function BlogPage() {
       date: "July 2026",
       category: "Public Health",
       author: "Dept. of Community Medicine",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
+      image: "/images/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
       excerpt: "Highlights from our recent health screening and mosquito control awareness drive across Jangipur and Raghunathganj rural villages conducted by medical interns."
     },
     {
@@ -47,7 +47,7 @@ export default function BlogPage() {
       date: "June 2026",
       category: "Clinical Innovations",
       author: "Dept. of General Surgery",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
+      image: "/images/2025/11/surgical-team-ot.jpg",
       excerpt: "Exploring laminar airflow ventilation, HEPA air filtration systems, and strict sterilization protocols implemented across JHMCRI surgical suites."
     }
   ];

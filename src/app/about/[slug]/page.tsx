@@ -50,7 +50,7 @@ export default function LeaderMessagePage() {
             <div className="md:col-span-4 flex flex-col items-center text-center">
               <div className="relative w-48 h-60 rounded-3xl overflow-hidden neu-raised border-4 border-white/90 shadow-xl bg-gradient-to-b from-teal-50 to-slate-100">
                 <Image
-                  src={leader.image || 'https://jhmcri.com/wp-content/uploads/2025/11/1-1.png'}
+                  src={leader.image || '/images/2025/11/1-1.png'}
                   alt={leader.name}
                   fill
                   className="object-cover object-top"

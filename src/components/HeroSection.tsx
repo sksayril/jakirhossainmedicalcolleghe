@@ -107,6 +107,14 @@ export default function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               >
                 <span>{HERO_SLIDES[currentSlide].ctaText}</span>
               </Link>
+
+              <Link
+                href="/student/portal"
+                className="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-500/25 hover:scale-105 transition-all flex items-center gap-2 border border-amber-300"
+              >
+                <GraduationCap className="w-4 h-4" />
+                <span>Student Portal Login</span>
+              </Link>
             </div>
 
             {/* Key Quick Bullet Points */}

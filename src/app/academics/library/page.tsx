@@ -54,7 +54,7 @@ export default function LibraryPage() {
           <div className="lg:col-span-6">
             <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <Image
-                src="https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg"
+                src="/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg"
                 alt="Central Library Reading Hall"
                 fill
                 className="object-cover"

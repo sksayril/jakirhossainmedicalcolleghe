@@ -29,37 +29,37 @@ export default function HospitalHighlights({ onOpenEnquiry }: HospitalHighlights
     {
       title: "24x7 Emergency & Trauma Care",
       desc: "Immediate trauma resuscitation, triaged emergency bays, and critical surgical response team available 24/7.",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg",
+      image: "/images/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg",
       tag: "Round the Clock"
     },
     {
       title: "Advanced Modular Operation Theatres",
       desc: "Laminar airflow, HEPA filtration, and advanced laparoscopic & electrocautery surgical workstations.",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
+      image: "/images/2025/11/surgical-team-ot.jpg",
       tag: "Major & Minor OTs"
     },
     {
       title: "Automated Central Diagnostic Labs",
       desc: "Fully computerized biochemistry, pathology, bacteriology, and round-the-clock licensed blood bank.",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/LABORATORY-SERVICES-1024x683.jpg",
+      image: "/images/2025/11/LABORATORY-SERVICES-1024x683.jpg",
       tag: "1,200+ Daily Tests"
     },
     {
       title: "Multi-Slice CT & Digital Radio-Diagnosis",
       desc: "High-resolution CT scanning, color Doppler ultrasonography, mammography, and mobile digital X-Ray units.",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/physician-reviewing-mri-scan-x-ray-results-with-patient-medical-office-1024x576.jpg",
+      image: "/images/2025/11/physician-mri-review.jpg",
       tag: "Instant Digital PACS"
     },
     {
       title: "Rural & Urban Health Training (RHTC & UHTC)",
       desc: "Direct community healthcare delivery, maternal care, and immunizations across Murshidabad rural belts.",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
+      image: "/images/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
       tag: "Community Outreach"
     },
     {
       title: "24x7 Advanced Ambulance Fleet",
       desc: "Dedicated GPS-tracked Advanced Cardiac Life Support (ACLS) ambulances with ventilators and oxygen support.",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/AMBULANCE-SERVICES-1024x683.jpg",
+      image: "/images/2025/11/AMBULANCE-SERVICES-1024x683.jpg",
       tag: "Emergency Transport"
     }
   ];

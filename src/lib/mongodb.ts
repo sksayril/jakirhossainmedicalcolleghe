@@ -1,38 +1,48 @@
-import { MongoClient, Db } from 'mongodb';
+import { MongoClient, Db, Collection, Document } from 'mongodb';
 
-const DEFAULT_URI = 'mongodb+srv://admin:admin@cluster0.xqa99.mongodb.net/jakirhossain?retryWrites=true&w=majority&appName=Cluster0';
+const DEFAULT_URI =
+  'mongodb+srv://globespotmlm:globespotmlm@cluster0.qwwrkho.mongodb.net/jakirhossiandata';
 const uri = process.env.MONGODB_URI || DEFAULT_URI;
-const dbName = process.env.MONGODB_DB || 'jakirhossain';
+const dbName = process.env.MONGODB_DB || 'jakirhossiandata';
 
 const options = {
   maxPoolSize: 10,
-  serverSelectionTimeoutMS: 5000,
+  serverSelectionTimeoutMS: 8000,
   connectTimeoutMS: 10000,
 };
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
-
 declare global {
-  // eslint-disable-next-line no-var
   var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
 
-if (process.env.NODE_ENV === 'development') {
+async function getClient(): Promise<MongoClient> {
   if (!global._mongoClientPromise) {
-    client = new MongoClient(uri, options);
-    global._mongoClientPromise = client.connect();
+    const client = new MongoClient(uri, options);
+    global._mongoClientPromise = client.connect().catch((err) => {
+      global._mongoClientPromise = undefined;
+      throw err;
+    });
   }
-  clientPromise = global._mongoClientPromise;
-} else {
-  client = new MongoClient(uri, options);
-  clientPromise = client.connect();
+  return global._mongoClientPromise;
 }
+
+const clientPromise = {
+  then: (...args: Parameters<Promise<MongoClient>['then']>) =>
+    getClient().then(...args),
+};
 
 export default clientPromise;
 
 export async function getDatabase(): Promise<Db> {
-  const connectedClient = await clientPromise;
+  const connectedClient = await getClient();
   return connectedClient.db(dbName);
 }
+
+export async function getCollection<T extends Document = Document>(
+  name: string
+): Promise<Collection<T>> {
+  const db = await getDatabase();
+  return db.collection<T>(name);
+}
+
 

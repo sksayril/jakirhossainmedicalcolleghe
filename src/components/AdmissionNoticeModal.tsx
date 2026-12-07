@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -24,6 +25,11 @@ interface AdmissionNoticeModalProps {
 }
 
 export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: AdmissionNoticeModalProps) {
+  const pathname = usePathname();
+  const isPortalRoute =
+    pathname?.startsWith('/admin') ||
+    pathname?.startsWith('/student') ||
+    pathname?.startsWith('/studnet');
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [animationStage, setAnimationStage] = useState<'flying' | 'assembled'>('flying');
@@ -58,12 +64,21 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
   const OFFICIAL_EMAIL = 'shibhameducation.official@gmail.com';
 
   useEffect(() => {
+    if (isPortalRoute && !forceOpen) {
+      return;
+    }
+
     // If explicitly forced open (e.g. from ticker or external prop)
     if (forceOpen) {
-      setIsOpen(true);
-      setAnimationStage('flying');
+      const openTimer = setTimeout(() => {
+        setIsOpen(true);
+        setAnimationStage('flying');
+      }, 0);
       const timer = setTimeout(() => setAnimationStage('assembled'), 900);
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(openTimer);
+        clearTimeout(timer);
+      };
     }
 
     // Auto-open on website visit after a pleasant delay
@@ -75,7 +90,7 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
     }, 850);
 
     return () => clearTimeout(timer);
-  }, [forceOpen]);
+  }, [forceOpen, isPortalRoute]);
 
   // Global window event listener to trigger modal from any page
   useEffect(() => {
@@ -100,7 +115,7 @@ export default function AdmissionNoticeModal({ forceOpen, onCloseExternal }: Adm
     setTimeout(() => setCopiedKey(null), 2500);
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || (isPortalRoute && !forceOpen)) return null;
 
   return (
     <AnimatePresence>

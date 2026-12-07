@@ -12,42 +12,42 @@ export default function MobileStoryHighlights() {
       href: "/admissions",
       icon: GraduationCap,
       color: "from-amber-400 to-amber-600",
-      image: "https://jhmcri.com/wp-content/uploads/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png"
+      image: "/images/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png"
     },
     {
       label: "350+ Beds",
       href: "/hospital",
       icon: HeartPulse,
       color: "from-teal-400 to-teal-700",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg"
+      image: "/images/2025/11/surgical-team-ot.jpg"
     },
     {
       label: "Live OPD",
       href: "/hospital/clinical-material",
       icon: Stethoscope,
       color: "from-emerald-400 to-emerald-700",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg"
+      image: "/images/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg"
     },
     {
       label: "Dissection",
       href: "/departments/anatomy",
       icon: BookOpen,
       color: "from-blue-400 to-indigo-600",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg"
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg"
     },
     {
       label: "Hostels",
       href: "/campus-life",
       icon: Building2,
       color: "from-purple-400 to-purple-600",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg"
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg"
     },
     {
       label: "NMC MARB",
       href: "/about/approvals",
       icon: Award,
       color: "from-rose-400 to-red-600",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg"
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg"
     }
   ];
 

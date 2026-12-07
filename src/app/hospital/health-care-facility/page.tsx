@@ -32,7 +32,7 @@ export default function HealthCareFacilityPage() {
           <div className="glass-card rounded-3xl overflow-hidden border border-slate-200/80 bg-white shadow-xl flex flex-col justify-between">
             <div className="relative h-64 w-full">
               <Image
-                src="https://jhmcri.com/wp-content/uploads/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg"
+                src="/images/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg"
                 alt="Rural Health Training Centre"
                 fill
                 className="object-cover"
@@ -70,7 +70,7 @@ export default function HealthCareFacilityPage() {
           <div className="glass-card rounded-3xl overflow-hidden border border-slate-200/80 bg-white shadow-xl flex flex-col justify-between">
             <div className="relative h-64 w-full">
               <Image
-                src="https://jhmcri.com/wp-content/uploads/2025/11/Health-Care-Facility-1-300x200.jpg"
+                src="/images/2025/11/Health-Care-Facility-1-300x200.jpg"
                 alt="Urban Health Training Centre"
                 fill
                 className="object-cover"

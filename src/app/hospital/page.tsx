@@ -64,7 +64,7 @@ export default function HospitalPage() {
           <div className="lg:col-span-6">
             <div className="relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <Image
-                src="https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg"
+                src="/images/2025/11/surgical-team-ot.jpg"
                 alt="Modular Operation Theatre"
                 fill
                 className="object-cover"

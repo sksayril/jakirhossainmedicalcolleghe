@@ -56,7 +56,7 @@ export const SITE_INFO = {
   email: "shibhameducation.official@gmail.com",
   admissionsEmail: "shibhameducation.official@gmail.com",
   website: "https://jhmcri.com",
-  logo: "https://jhmcri.com/wp-content/uploads/2026/05/main-logo-removebg-preview-1-768x165-1.png",
+  logo: "/images/2026/05/main-logo-removebg-preview-1-768x165-1.png",
   hospitalBeds: "350+ Teaching Beds",
   campusArea: "30+ Acres Lush Green Campus",
   established: "2023",
@@ -68,7 +68,7 @@ export const HERO_SLIDES = [
     title: "Excellence in Medical Education & Healthcare",
     subtitle: "Jakir Hossain Medical College & Research Institute",
     desc: "A premier medical institution in Murshidabad, West Bengal under PPP mode with the State Government of West Bengal, affiliated to WBUHS and approved by the NMC.",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
     badge: "MBBS Admissions 2026 Open",
     ctaText: "Explore MBBS Program",
     ctaLink: "/admissions"
@@ -77,7 +77,7 @@ export const HERO_SLIDES = [
     title: "State-of-the-Art Multi-Speciality Hospital",
     subtitle: "24x7 Emergency, Trauma, ICU & Modular OTs",
     desc: "Delivering compassionate, affordable healthcare to rural and urban communities across Murshidabad and neighboring districts with modern diagnostic equipment.",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
+    image: "/images/2025/11/surgical-team-ot.jpg",
     badge: "24/7 Clinical Services",
     ctaText: "Hospital Facilities",
     ctaLink: "/hospital"
@@ -86,7 +86,7 @@ export const HERO_SLIDES = [
     title: "World-Class Learning Infrastructure & Research",
     subtitle: "Modern Labs, Digital Library & Experienced Faculty",
     desc: "Equipping aspiring doctors with sound clinical acumen, empathetic bedside manners, and cutting-edge medical research capabilities.",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
     badge: "WBUHS Affiliated & NMC Approved",
     ctaText: "View Academics",
     ctaLink: "/academics"
@@ -139,7 +139,7 @@ export const LEADERSHIP: Record<string, LeaderMessage> = {
   chairman: {
     role: "Chairman & Founder",
     name: "Mr. Jakir Hossain",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/1-1.png",
+    image: "/images/2025/11/1-1.png",
     quote: "Our mission is to build a modern centre of medical learning and deliver compassionate, accessible healthcare across Murshidabad and Bengal.",
     fullMessage: [
       "Welcome to Jakir Hossain Medical College & Research Institute (JHMCRI), located in Murshidabad, West Bengal. As the Chairman, it is my honor and responsibility to ensure that we build a strong foundation of medical education, ethical training, and community-centered healthcare.",
@@ -151,7 +151,7 @@ export const LEADERSHIP: Record<string, LeaderMessage> = {
     role: "President",
     name: "Dr. Dipak Kumar Das",
     contact: "+91 94751 53777",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/2.png",
+    image: "/images/2025/11/2.png",
     quote: "At JHMCRI, our vision is rooted in accessibility, quality education, and community health—especially for Murshidabad and nearby districts.",
     fullMessage: [
       "At JHMCRI, our vision is rooted in accessibility, quality education and community health—especially for Murshidabad and nearby districts. As President, I believe strongly in equal opportunity for every student who aspires to become a doctor.",
@@ -163,7 +163,7 @@ export const LEADERSHIP: Record<string, LeaderMessage> = {
     role: "Dean & Principal",
     name: "Prof. (Dr.) Nirjhar Bhattacharya",
     qualifications: "MBBS, MS (General Surgery)",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/3.png",
+    image: "/images/2025/11/3.png",
     quote: "Medical education meets purpose, knowledge transforms into skill, and clinical training grows into compassion and responsibility.",
     fullMessage: [
       "Dear Students and Aspirants, Welcome to Jakir Hossain Medical College & Research Institute (JHMCRI), Murshidabad, West Bengal—where medical education meets purpose, knowledge transforms into skill, and clinical training grows into compassion and responsibility.",
@@ -175,7 +175,7 @@ export const LEADERSHIP: Record<string, LeaderMessage> = {
     role: "Medical Superintendent",
     name: "Prof. (Dr.) Naresh Shyamsunder Gurbani",
     qualifications: "MBBS, MD (Pathology)",
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/4.png",
+    image: "/images/2025/11/4.png",
     quote: "Our hospital is an integral part of the MBBS programme, providing supervised, hands-on clinical exposure that complements classroom learning.",
     fullMessage: [
       "As the Medical Superintendent of Jakir Hossain Medical College & Research Institute, I welcome students, parents and visitors to our teaching hospital and clinical training environment.",
@@ -206,7 +206,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. Puja Das", designation: "Assistant Professor", qualification: "MBBS, MD" },
       { name: "Dr. R. K. Mandal", designation: "Tutor", qualification: "MBBS" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg"
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg"
   },
   {
     id: "physiology",
@@ -226,7 +226,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. Soma Chatterjee", designation: "Associate Professor", qualification: "MBBS, MD" },
       { name: "Dr. Debasis Pal", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/LABORATORY-SERVICES-1024x683.jpg"
+    image: "/images/2025/11/LABORATORY-SERVICES-1024x683.jpg"
   },
   {
     id: "biochemistry",
@@ -246,7 +246,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. Moumita Sen", designation: "Associate Professor", qualification: "MBBS, MD" },
       { name: "Dr. Tanmoy Ghosh", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg"
+    image: "/images/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg"
   },
 
   // Para-Clinical
@@ -268,7 +268,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. Souvik Saha", designation: "Associate Professor", qualification: "MBBS, MD" },
       { name: "Dr. Barnali Roy", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/LABORATORY-SERVICES-1024x683.jpg"
+    image: "/images/2025/11/LABORATORY-SERVICES-1024x683.jpg"
   },
   {
     id: "pharmacology",
@@ -287,7 +287,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. K. N. Sen", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Subhasish Das", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg"
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg"
   },
   {
     id: "microbiology",
@@ -306,7 +306,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. A. K. Mondal", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Rituja Gupta", designation: "Associate Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg"
+    image: "/images/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg"
   },
   {
     id: "forensic-medicine",
@@ -325,7 +325,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. B. N. Goswami", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Sanjoy Roy", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-1-1024x682.jpeg"
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-1-1024x682.jpeg"
   },
   {
     id: "community-medicine",
@@ -344,7 +344,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. S. K. Maiti", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Piyali Biswas", designation: "Associate Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg"
+    image: "/images/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg"
   },
 
   // Clinical
@@ -366,7 +366,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. Arindam Ghosh", designation: "Associate Professor", qualification: "MBBS, MD" },
       { name: "Dr. Prasenjit Das", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2026/01/pexels-photo-32213307-32213307-1024x683.jpg"
+    image: "/images/2026/01/pexels-photo-32213307-32213307-1024x683.jpg"
   },
   {
     id: "general-surgery",
@@ -386,7 +386,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. Subhadip Roy", designation: "Associate Professor", qualification: "MBBS, MS" },
       { name: "Dr. Avishek Dutta", designation: "Assistant Professor", qualification: "MBBS, MS" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg"
+    image: "/images/2025/11/surgical-team-ot.jpg"
   },
   {
     id: "obstetrics-gynaecology",
@@ -405,7 +405,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. S. Dasgupta", designation: "Professor & HOD", qualification: "MBBS, MS" },
       { name: "Dr. Nandita Paul", designation: "Associate Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2026/09/medical-appointment-doctor-healthcare-40568-40568-scaled.jpg"
+    image: "/images/2026/09/medical-appointment-doctor-healthcare-40568-40568-scaled.jpg"
   },
   {
     id: "paediatrics",
@@ -424,7 +424,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. M. R. Chowdhury", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Alok Nath", designation: "Assistant Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x843.jpeg"
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-e1764093336989-1024x843.jpeg"
   },
   {
     id: "orthopaedics",
@@ -443,7 +443,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. A. K. Ghosh", designation: "Professor & HOD", qualification: "MBBS, MS" },
       { name: "Dr. Dipanjan Bose", designation: "Assistant Professor", qualification: "MBBS, MS" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/physician-reviewing-mri-scan-x-ray-results-with-patient-medical-office-1024x576.jpg"
+    image: "/images/2025/11/physician-mri-review.jpg"
   },
   {
     id: "radiology",
@@ -462,7 +462,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. K. L. Sen", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Rajesh Pramanik", designation: "Associate Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/physician-reviewing-mri-scan-x-ray-results-with-patient-medical-office-1024x576.jpg"
+    image: "/images/2025/11/physician-mri-review.jpg"
   },
   {
     id: "anaesthesiology",
@@ -481,7 +481,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. T. K. Roy", designation: "Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Sujit Karmakar", designation: "Associate Professor", qualification: "MBBS, MD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg"
+    image: "/images/2025/11/surgical-team-ot.jpg"
   },
   {
     id: "ophthalmology",
@@ -500,7 +500,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. S. K. Dutta", designation: "Professor & HOD", qualification: "MBBS, MS" },
       { name: "Dr. Anita Das", designation: "Assistant Professor", qualification: "MBBS, MS" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2026/01/gd9ad435320023ef859cce33cf511252461c3f8b7834c5157c7bb2da315c8bc4cb99d67caecefa5ed90134f9cf8640fed4710527520cdaa31373293145762c82a_1280-1149148-1024x576.jpg"
+    image: "/images/2026/01/medical-research-banner.jpg"
   },
   {
     id: "ent",
@@ -519,7 +519,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Prof. Dr. R. N. Paul", designation: "Professor & HOD", qualification: "MBBS, MS" },
       { name: "Dr. B. K. Saha", designation: "Assistant Professor", qualification: "MBBS, MS" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2026/01/pexels-photo-7579827-7579827-1024x683.jpg"
+    image: "/images/2026/01/pexels-photo-7579827-7579827-1024x683.jpg"
   },
   {
     id: "dermatology",
@@ -538,7 +538,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. S. Mukherjee", designation: "Associate Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. Swati Sen", designation: "Senior Resident", qualification: "MBBS, DVD" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-14-at-11.34.12-1024x682.jpeg"
+    image: "/images/2026/04/WhatsApp-Image-2026-04-14-at-11.34.12-1024x682.jpeg"
   },
   {
     id: "psychiatry",
@@ -557,7 +557,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. A. K. Sengupta", designation: "Associate Professor & HOD", qualification: "MBBS, MD" },
       { name: "Dr. P. Mallick", designation: "Clinical Psychologist", qualification: "M.Phil, Ph.D" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2026/06/pexels-photo-33845771-33845771-scaled.jpg"
+    image: "/images/2026/06/pexels-photo-33845771-33845771-scaled.jpg"
   },
   {
     id: "dentistry",
@@ -576,7 +576,7 @@ export const DEPARTMENTS: DepartmentItem[] = [
       { name: "Dr. S. K. Roy Chowdhury", designation: "Associate Professor & HOD", qualification: "BDS, MDS" },
       { name: "Dr. Priyanka Nandi", designation: "Dental Surgeon", qualification: "BDS" }
     ],
-    image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg"
+    image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg"
   }
 ];
 
@@ -936,175 +936,175 @@ export const GALLERY_IMAGES = [
   // Campus & Infrastructure (Direct from jhmcri.com)
   {
     title: "Main Multi-Speciality Hospital & Administrative Complex",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
     category: "Campus"
   },
   {
     title: "Academic Block & Administrative Wings",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-14-at-10.59.03-885x1024.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-14-at-10.59.03-885x1024.jpeg",
     category: "Campus"
   },
   {
     title: "Grand Campus Entrance & Landscaped Lawns",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-14-at-11.34.12-1024x682.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-14-at-11.34.12-1024x682.jpeg",
     category: "Campus"
   },
   {
     title: "Panoramic View of JHMCRI Medical Campus",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM.jpeg",
     category: "Campus"
   },
   {
     title: "Medical Campus Infrastructure & Green Environment",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.23-PM.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.23-PM.jpeg",
     category: "Campus"
   },
   {
     title: "Hospital Clinical Wing & Emergency Pavilion",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-e1764093336989-1024x843.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-e1764093336989-1024x843.jpeg",
     category: "Campus"
   },
   {
     title: "Teaching Hospital Ward & Patient Corridors",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1-1024x847.jpeg",
     category: "Campus"
   },
 
   // Students & Campus Life (Direct from jhmcri.com)
   {
     title: "MBBS Students Bedside Clinical Training & Ward Rounds",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-2-225x300.jpeg",
     category: "Students"
   },
   {
     title: "MBBS Batch Interactive Case Study & Academic Discussion",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-1-300x203.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-1-300x203.jpeg",
     category: "Students"
   },
   {
     title: "White Coat Induction Ceremony & Hippocratic Oath",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.47-225x300.jpeg",
     category: "Students"
   },
   {
     title: "Dissection Hall Practical Anatomy Training Sessions",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-2-300x243.jpeg",
     category: "Students"
   },
   {
     title: "Medical Academic Seminar & Faculty Symposium",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-1-300x203.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-1-300x203.jpeg",
     category: "Students"
   },
   {
     title: "Central Library Silent Study & Medical Literature Research",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.46-300x178.jpeg",
     category: "Students"
   },
   {
     title: "Clinical Skills Demonstration by Senior Consultants",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-1-300x225.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-1-300x225.jpeg",
     category: "Students"
   },
   {
     title: "Medical Students Campus Interaction & Green Courtyards",
-    src: "https://jhmcri.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-300x225.jpeg",
+    src: "/images/2026/04/WhatsApp-Image-2026-04-15-at-11.00.45-300x225.jpeg",
     category: "Students"
   },
 
   // Academics & Laboratories (Direct from jhmcri.com)
   {
     title: "Central Medical Library & Digital Reading Arena",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
     category: "Academics"
   },
   {
     title: "High-Tech Practical Demonstration Lab & Dissection",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg",
     category: "Academics"
   },
   {
     title: "Pathology & Clinical Hematology Laboratory",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
     category: "Laboratories"
   },
   {
     title: "Air-Conditioned Smart Lecture Theatre with Audio-Visual Tech",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-1-1024x682.jpeg",
+    src: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-1-1024x682.jpeg",
     category: "Academics"
   },
   {
     title: "Fully Automated Central Diagnostic Laboratory",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/LABORATORY-SERVICES-1024x683.jpg",
+    src: "/images/2025/11/LABORATORY-SERVICES-1024x683.jpg",
     category: "Laboratories"
   },
   {
     title: "Diagnostic Microbiology & Serology Research Unit",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg",
+    src: "/images/2025/11/coronavirus-blood-samples-arrangement-lab-1024x683.jpg",
     category: "Laboratories"
   },
 
   // Hospital & Clinical Services (Direct from jhmcri.com)
   {
     title: "24x7 Emergency & Trauma Resuscitation Care",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg",
+    src: "/images/2025/11/24X7-EMERGENCY-SERVICES-1024x717.jpg",
     category: "Hospital"
   },
   {
     title: "Modular Operation Theatres & Surgical Suites",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
+    src: "/images/2025/11/surgical-team-ot.jpg",
     category: "Hospital"
   },
   {
     title: "24x7 Advanced Life Support (ALS) Ambulance Fleet",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/AMBULANCE-SERVICES-1024x683.jpg",
+    src: "/images/2025/11/AMBULANCE-SERVICES-1024x683.jpg",
     category: "Hospital"
   },
   {
     title: "Digital Radio-Diagnosis, MRI & CT Scanning Suite",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/physician-reviewing-mri-scan-x-ray-results-with-patient-medical-office-1024x576.jpg",
+    src: "/images/2025/11/physician-mri-review.jpg",
     category: "Hospital"
   },
   {
     title: "Outpatient Department (OPD) Specialist Consultations",
-    src: "https://jhmcri.com/wp-content/uploads/2026/09/medical-appointment-doctor-healthcare-40568-40568-scaled.jpg",
+    src: "/images/2026/09/medical-appointment-doctor-healthcare-40568-40568-scaled.jpg",
     category: "Hospital"
   },
   {
     title: "Intensive Care Units (ICU, ICCU, NICU, PICU)",
-    src: "https://jhmcri.com/wp-content/uploads/2026/01/pexels-photo-7579827-7579827-1024x683.jpg",
+    src: "/images/2026/01/pexels-photo-7579827-7579827-1024x683.jpg",
     category: "Hospital"
   },
   {
     title: "Inpatient General & Special Wards",
-    src: "https://jhmcri.com/wp-content/uploads/2026/06/pexels-photo-33845771-33845771-scaled.jpg",
+    src: "/images/2026/06/pexels-photo-33845771-33845771-scaled.jpg",
     category: "Hospital"
   },
   {
     title: "Department of Paediatrics & Mother-Child Care",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/pexels-photo-5214994.jpeg",
+    src: "/images/2025/11/pexels-photo-5214994.jpeg",
     category: "Hospital"
   },
   {
     title: "JHMCRI Senior Consultant Doctors & Faculty Team",
-    src: "https://jhmcri.com/wp-content/uploads/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png",
+    src: "/images/2026/01/Indian-Doctors-Team-Ai-Generated-683x1024.png",
     category: "Hospital"
   },
 
   // Community & Outreach
   {
     title: "Rural Health Training Centre (RHTC)",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
+    src: "/images/2025/11/RULAR-HEALTH-TRAINING-CENTRES-RHTC-1024x683.jpg",
     category: "Community"
   },
   {
     title: "Urban Health Training Centre (UHTC)",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/Urban-Health-Training-Centres-300x200.jpg",
+    src: "/images/2025/11/Urban-Health-Training-Centres-300x200.jpg",
     category: "Community"
   },
   {
     title: "Comprehensive Health Care Facilities & Free Camps",
-    src: "https://jhmcri.com/wp-content/uploads/2025/11/Health-Care-Facility-1-300x200.jpg",
+    src: "/images/2025/11/Health-Care-Facility-1-300x200.jpg",
     category: "Community"
   }
 ];

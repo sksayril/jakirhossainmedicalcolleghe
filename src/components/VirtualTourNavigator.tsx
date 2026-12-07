@@ -13,42 +13,42 @@ export default function VirtualTourNavigator() {
     {
       title: "Main Hospital & Administrative Block",
       category: "Administrative & Reception",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.20-PM-1024x676.jpeg",
       desc: "Architecturally modern academic and hospital building housing Dean's Secretariat, MS office, Central Registration, and specialty OPD suites.",
       highlights: ["Central Registration & Helpdesk", "Dean & Superintendent Offices", "Air-conditioned reception foyer", "Green landscaped entry plaza"]
     },
     {
       title: "Modular Operation Theatres & Surgical Block",
       category: "Surgical Suites",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/diverse-team-professional-surgeon-assistants-nurses-performing-invasive-surgery-patient-hospital-operating-room-surgeons-talk-use-instruments-real-modern-hospital-1024x683.jpg",
+      image: "/images/2025/11/surgical-team-ot.jpg",
       desc: "Major surgical suites with laminar airflow, HEPA filtration, laparoscopic surgical towers, and adjoining post-anesthesia recovery units.",
       highlights: ["Laminar airflow with HEPA filters", "Laparoscopic endoscopy towers", "Attached surgical recovery room", "Dedicated orthopedic C-Arm OT"]
     },
     {
       title: "Central Diagnostic & Automated Laboratories",
       category: "Diagnostic Testing",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/LABORATORY-SERVICES-1024x683.jpg",
+      image: "/images/2025/11/LABORATORY-SERVICES-1024x683.jpg",
       desc: "24x7 automated laboratory carrying out clinical biochemistry, 5-part hematology, histopathology grossing, microbiology cultures, and blood banking.",
       highlights: ["Automated Biochemistry Analyzers", "BSL-2 Microbiology culture suites", "24x7 Licensed Blood Center", "Computerized barcoding reports"]
     },
     {
       title: "Anatomy Dissection & Histology Halls",
       category: "Pre-Clinical Labs",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.22-PM-2-1024x682.jpeg",
       desc: "Spacious cadaver dissection hall for 100 students, modern embalming tanks, cold storage rooms, and a comprehensive anatomical museum.",
       highlights: ["100-student seating capacity", "150+ Anatomical wet specimens", "Cadaver preservation cold rooms", "High-power individual histology microscopes"]
     },
     {
       title: "Smart AV Lecture Theatres",
       category: "Academic Infrastructure",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.21-PM-1-1024x682.jpeg",
       desc: "Tiered gallery lecture halls with surround acoustics, interactive smartboards, 4K digital projection, and high-speed LAN for virtual classes.",
       highlights: ["Tiered ergonomic seating for 150+", "Dual interactive smart boards", "Digital classroom broadcast setup", "Acoustically insulated lecture halls"]
     },
     {
       title: "Central Medical & Digital E-Library",
       category: "Knowledge Center",
-      image: "https://jhmcri.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg",
+      image: "/images/2025/11/WhatsApp-Image-2025-11-25-at-7.30.19-PM-e1764093650153-1024x739.jpeg",
       desc: "Peaceful central library with over 7,000 reference textbooks, national and international medical journals, and digital computer terminals.",
       highlights: ["7,000+ Medical reference volumes", "40+ E-Library computer terminals", "24x7 Silent reading zone", "Access to PubMed & medical journals"]
     }

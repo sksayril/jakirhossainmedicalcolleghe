@@ -1,790 +1,415 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Users,
-  Search,
+  Menu,
   RefreshCw,
-  Phone,
-  Mail,
-  MapPin,
-  Calendar,
-  CheckCircle2,
-  Clock,
   AlertCircle,
-  Download,
-  Trash2,
-  Edit3,
-  ExternalLink,
-  Shield,
-  KeyRound,
+  Loader2,
+  Database,
   LogOut,
-  MessageCircle,
-  Award,
-  ChevronRight,
-  Filter,
-  Sparkles,
-  ArrowUpDown
 } from 'lucide-react';
-import { SITE_INFO } from '@/data/siteData';
+import AdminAuthScreen from '@/components/admin/AdminAuthScreen';
+import AdminSidebar from '@/components/admin/AdminSidebar';
+import OverviewView from '@/components/admin/views/OverviewView';
+import LeadsView from '@/components/admin/views/LeadsView';
+import StudentsView from '@/components/admin/views/StudentsView';
+import AdmissionsVerificationView from '@/components/admin/views/AdmissionsVerificationView';
+import FeesView from '@/components/admin/views/FeesView';
+import AttendanceView from '@/components/admin/views/AttendanceView';
+import FacultyView from '@/components/admin/views/FacultyView';
+import HostelView from '@/components/admin/views/HostelView';
+import NoticesView from '@/components/admin/views/NoticesView';
+import SettingsView from '@/components/admin/views/SettingsView';
+import type {
+  AdminUser,
+  AttendanceRecord,
+  AttendanceSession,
+  CrmTab,
+  EnquiryLead,
+  FacultyMember,
+  FeeRecord,
+  HostelRoom,
+  NoticeItem,
+  OverviewData,
+  StudentRecord,
+} from '@/components/admin/types';
 
-interface Enquiry {
-  _id: string;
-  name: string;
-  phone: string;
-  email?: string;
-  neetScore?: string;
-  state?: string;
-  course?: string;
-  message?: string;
-  source?: string;
-  status: 'New' | 'Contacted' | 'Follow-Up' | 'Admitted' | 'Closed';
-  notes?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface Stats {
-  total: number;
-  new: number;
-  contacted: number;
-  admitted: number;
-}
+const TAB_TITLES: Record<CrmTab, { title: string; subtitle: string }> = {
+  overview: {
+    title: 'CRM Dashboard Overview',
+    subtitle: 'Live student enrollment, admission pipeline & financial pulse',
+  },
+  leads: {
+    title: 'Admission Leads CRM',
+    subtitle: 'Track NEET enquiries, counselor notes & convert applicants to students',
+  },
+  students: {
+    title: 'Student Directory',
+    subtitle: 'Manage MBBS batches, WBUHS registrations, profiles & academic phases',
+  },
+  admissions: {
+    title: 'Admissions & Document Verification',
+    subtitle: 'Verify NEET score cards, marksheets, domicile & WBUHS onboarding checklists',
+  },
+  fees: {
+    title: 'Fees & Accounts Ledger',
+    subtitle: 'Track tuition fees, hostel dues, payment modes & printable receipts',
+  },
+  attendance: {
+    title: 'Attendance & Clinical Register',
+    subtitle: 'Mark daily batch attendance across Pre-Clinical, Para-Clinical & Clinical postings',
+  },
+  faculty: {
+    title: 'Faculty & Departments',
+    subtitle: 'Manage HODs, professors, NMC faculty IDs & department rosters',
+  },
+  hostel: {
+    title: 'Hostel & Room Allocation',
+    subtitle: 'Manage boys & girls hostel blocks, bed capacities & student room assignments',
+  },
+  notices: {
+    title: 'Notices & Circulars',
+    subtitle: 'Publish and pin official academic, examination & admission circulars',
+  },
+  settings: {
+    title: 'Settings & Admin Team',
+    subtitle: 'Manage administrator accounts, profile credentials & MongoDB data',
+  },
+};
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [passwordInput, setPasswordInput] = useState<string>('');
-  const [loginError, setLoginError] = useState<string | null>(null);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [admin, setAdmin] = useState<AdminUser | null>(null);
+  const [hasAdminAccounts, setHasAdminAccounts] = useState(true);
 
-  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
-  const [stats, setStats] = useState<Stats>({ total: 0, new: 0, contacted: 0, admitted: 0 });
-  const [loading, setLoading] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<CrmTab>('overview');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const [loading, setLoading] = useState(false);
+  const [seeding, setSeeding] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [search, setSearch] = useState<string>('');
-  const [statusFilter, setStatusFilter] = useState<string>('All');
-  const [sourceFilter, setSourceFilter] = useState<string>('All');
-  const [updatingId, setUpdatingId] = useState<string | null>(null);
-  const [editingNotesId, setEditingNotesId] = useState<string | null>(null);
-  const [notesDraft, setNotesDraft] = useState<string>('');
+  // CRM State
+  const [overview, setOverview] = useState<OverviewData | null>(null);
+  const [leads, setLeads] = useState<EnquiryLead[]>([]);
+  const [students, setStudents] = useState<StudentRecord[]>([]);
+  const [fees, setFees] = useState<FeeRecord[]>([]);
+  const [feeSummary, setFeeSummary] = useState({
+    totalBilled: 0,
+    totalCollected: 0,
+    totalPending: 0,
+  });
+  const [attendanceRecords, setAttendanceRecords] = useState<AttendanceRecord[]>([]);
+  const [attendanceSessions, setAttendanceSessions] = useState<AttendanceSession[]>([]);
+  const [faculty, setFaculty] = useState<FacultyMember[]>([]);
+  const [rooms, setRooms] = useState<HostelRoom[]>([]);
+  const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [adminsList, setAdminsList] = useState<AdminUser[]>([]);
 
-  // Check stored auth session
+  // Check session on mount
   useEffect(() => {
-    const saved = localStorage.getItem('jhmcri_admin_session');
-    if (saved === 'authenticated') {
-      setIsAuthenticated(true);
-    }
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/auth/me', { cache: 'no-store' });
+        const data = await res.json();
+        if (!active) return;
+        if (data.authenticated && data.admin) {
+          setAdmin(data.admin);
+        } else {
+          setHasAdminAccounts(Boolean(data.hasAdminAccounts));
+        }
+      } catch (err) {
+        console.error('Session check failed:', err);
+      } finally {
+        if (active) setAuthChecking(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  // Fetch enquiries from MongoDB API
-  const fetchEnquiries = async () => {
+  const fetchAllCrmData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/enquiry', { cache: 'no-store' });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to load records from MongoDB');
+      const [
+        ovRes,
+        leadsRes,
+        studentsRes,
+        feesRes,
+        attRes,
+        facRes,
+        hostelsRes,
+        noticesRes,
+        adminsRes,
+      ] = await Promise.all([
+        fetch('/api/crm/overview', { cache: 'no-store' }),
+        fetch('/api/enquiry', { cache: 'no-store' }),
+        fetch('/api/crm/students', { cache: 'no-store' }),
+        fetch('/api/crm/fees', { cache: 'no-store' }),
+        fetch('/api/crm/attendance', { cache: 'no-store' }),
+        fetch('/api/crm/faculty', { cache: 'no-store' }),
+        fetch('/api/crm/hostels', { cache: 'no-store' }),
+        fetch('/api/crm/notices', { cache: 'no-store' }),
+        fetch('/api/crm/admins', { cache: 'no-store' }),
+      ]);
+
+      if (ovRes.status === 401) {
+        setAdmin(null);
+        return;
       }
-      setEnquiries(data.enquiries || []);
-      if (data.stats) {
-        setStats(data.stats);
+
+      const [
+        ovData,
+        leadsData,
+        studentsData,
+        feesData,
+        attData,
+        facData,
+        hostelsData,
+        noticesData,
+        adminsData,
+      ] = await Promise.all([
+        ovRes.json(),
+        leadsRes.json(),
+        studentsRes.json(),
+        feesRes.json(),
+        attRes.json(),
+        facRes.json(),
+        hostelsRes.json(),
+        noticesRes.json(),
+        adminsRes.json(),
+      ]);
+
+      if (ovData.success) setOverview(ovData);
+      if (leadsData.success) setLeads(leadsData.enquiries || []);
+      if (studentsData.success) setStudents(studentsData.students || []);
+      if (feesData.success) {
+        setFees(feesData.fees || []);
+        if (feesData.summary) setFeeSummary(feesData.summary);
       }
-    } catch (err: any) {
-      console.error('Fetch enquiries error:', err);
-      setError(err.message || 'Database error occurred. Check connection string.');
+      if (attData.success) {
+        setAttendanceRecords(attData.records || []);
+        setAttendanceSessions(attData.sessions || []);
+      }
+      if (facData.success) setFaculty(facData.faculty || []);
+      if (hostelsData.success) setRooms(hostelsData.rooms || []);
+      if (noticesData.success) setNotices(noticesData.notices || []);
+      if (adminsData.success) setAdminsList(adminsData.admins || []);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to synchronize with MongoDB.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      fetchEnquiries();
-    }
-  }, [isAuthenticated]);
+    if (!admin) return;
+    const timer = setTimeout(() => {
+      void fetchAllCrmData();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [admin, fetchAllCrmData]);
 
-  // Handle Admin Passcode Login
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Default passcodes for effortless access
-    if (passwordInput === 'admin' || passwordInput === 'admin123' || passwordInput === 'jhmcri2026') {
-      setIsAuthenticated(true);
-      localStorage.setItem('jhmcri_admin_session', 'authenticated');
-      setLoginError(null);
-    } else {
-      setLoginError('Invalid Passcode! Try "admin" or "admin123"');
-    }
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    setAdmin(null);
   };
 
-  const handleLogout = () => {
-    setIsAuthenticated(false);
-    localStorage.removeItem('jhmcri_admin_session');
-    setPasswordInput('');
-  };
-
-  // Update Status in MongoDB
-  const handleStatusChange = async (id: string, newStatus: Enquiry['status']) => {
-    setUpdatingId(id);
+  const handleSeedData = async () => {
+    setSeeding(true);
     try {
-      const res = await fetch(`/api/enquiry/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      });
+      const res = await fetch('/api/crm/seed', { method: 'POST' });
       const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to update status');
-
-      // Optimistic state update
-      setEnquiries((prev) =>
-        prev.map((item) => (item._id === id ? { ...item, status: newStatus } : item))
-      );
-      // Refresh stats
-      fetchEnquiries();
-    } catch (err: any) {
-      alert(`Error updating status: ${err.message}`);
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to populate data');
+      await fetchAllCrmData();
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Seed failed');
     } finally {
-      setUpdatingId(null);
+      setSeeding(false);
     }
   };
 
-  // Save Counseling Remark / Note
-  const handleSaveNotes = async (id: string) => {
-    setUpdatingId(id);
-    try {
-      const res = await fetch(`/api/enquiry/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ notes: notesDraft }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to save notes');
-
-      setEnquiries((prev) =>
-        prev.map((item) => (item._id === id ? { ...item, notes: notesDraft } : item))
-      );
-      setEditingNotesId(null);
-    } catch (err: any) {
-      alert(`Error saving notes: ${err.message}`);
-    } finally {
-      setUpdatingId(null);
-    }
-  };
-
-  // Delete Enquiry
-  const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to permanently delete the enquiry from "${name}"?`)) {
-      return;
-    }
-    setUpdatingId(id);
-    try {
-      const res = await fetch(`/api/enquiry/${id}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to delete');
-
-      setEnquiries((prev) => prev.filter((item) => item._id !== id));
-      fetchEnquiries();
-    } catch (err: any) {
-      alert(`Error deleting record: ${err.message}`);
-    } finally {
-      setUpdatingId(null);
-    }
-  };
-
-  // Export to CSV
-  const handleExportCSV = () => {
-    if (enquiries.length === 0) {
-      alert('No enquiries to export.');
-      return;
-    }
-
-    const headers = [
-      'ID',
-      'Name',
-      'Phone',
-      'Email',
-      'NEET Score',
-      'State',
-      'Stream / Course',
-      'Status',
-      'Source',
-      'Counseling Notes',
-      'Candidate Message',
-      'Created At'
-    ];
-
-    const rows = filteredEnquiries.map((e) => [
-      `"${e._id}"`,
-      `"${(e.name || '').replace(/"/g, '""')}"`,
-      `"${e.phone || ''}"`,
-      `"${e.email || ''}"`,
-      `"${e.neetScore || ''}"`,
-      `"${e.state || ''}"`,
-      `"${(e.course || '').replace(/"/g, '""')}"`,
-      `"${e.status || 'New'}"`,
-      `"${e.source || ''}"`,
-      `"${(e.notes || '').replace(/"/g, '""')}"`,
-      `"${(e.message || '').replace(/"/g, '""')}"`,
-      `"${new Date(e.createdAt).toLocaleString('en-IN')}"`
-    ]);
-
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `JHMCRI_Admissions_Enquiries_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  // Filtered & Searched list
-  const filteredEnquiries = useMemo(() => {
-    return enquiries.filter((item) => {
-      const matchesSearch =
-        search === '' ||
-        item.name.toLowerCase().includes(search.toLowerCase()) ||
-        item.phone.includes(search) ||
-        (item.email && item.email.toLowerCase().includes(search.toLowerCase())) ||
-        (item.state && item.state.toLowerCase().includes(search.toLowerCase())) ||
-        (item.neetScore && item.neetScore.toLowerCase().includes(search.toLowerCase())) ||
-        (item.course && item.course.toLowerCase().includes(search.toLowerCase()));
-
-      const matchesStatus = statusFilter === 'All' || item.status === statusFilter;
-      const matchesSource = sourceFilter === 'All' || item.source === sourceFilter;
-
-      return matchesSearch && matchesStatus && matchesSource;
-    });
-  }, [enquiries, search, statusFilter, sourceFilter]);
-
-  // LOGIN SCREEN
-  if (!isAuthenticated) {
+  if (authChecking) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-teal-500/10 via-transparent to-transparent pointer-events-none" />
-
-        <div className="relative w-full max-w-md p-8 rounded-3xl bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl text-center space-y-6">
-          <div className="flex justify-center">
-            <div className="relative h-14 w-60 aspect-[312/67]">
-              <Image
-                src={SITE_INFO.logo}
-                alt={SITE_INFO.name}
-                fill
-                priority
-                className="object-contain brightness-0 invert"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold border border-teal-500/30">
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin Authentication Portal</span>
-            </div>
-            <h2 className="text-2xl font-black text-white tracking-tight">
-              JHMCRI Admissions Desk
-            </h2>
-            <p className="text-xs text-slate-300">
-              Enter admin passcode to access candidate leads &amp; enquiries
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="text-left space-y-1.5">
-              <label className="text-xs font-semibold text-slate-300">Passcode / Secret PIN</label>
-              <div className="relative">
-                <KeyRound className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
-                <input
-                  type="password"
-                  placeholder="Enter passcode (e.g. admin)"
-                  value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:bg-white/15 transition-all text-sm"
-                  autoFocus
-                />
-              </div>
-            </div>
-
-            {loginError && (
-              <div className="p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs">
-                {loginError}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg shadow-teal-500/25 transition-all cursor-pointer"
-            >
-              Unlock Admin Dashboard
-            </button>
-          </form>
-
-          <div className="pt-2 text-xs text-slate-400 space-y-1 border-t border-white/10">
-            <p>💡 Quick Access Passcode: <strong className="text-teal-300 font-mono">admin</strong></p>
-            <p>MongoDB Database: <strong className="text-amber-300 font-mono">jakirhossain / enquiries</strong></p>
-            <Link href="/" className="inline-block mt-3 text-teal-400 hover:underline">
-              ← Return to College Website
-            </Link>
-          </div>
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="w-8 h-8 animate-spin text-teal-400" />
+          <p className="text-xs font-semibold text-slate-300">
+            Verifying Admin Session &amp; MongoDB Connection...
+          </p>
         </div>
       </div>
     );
   }
 
-  // MAIN ADMIN DASHBOARD
+  if (!admin) {
+    return (
+      <AdminAuthScreen
+        hasAdminAccounts={hasAdminAccounts}
+        onAuthenticated={(loggedInAdmin) => setAdmin(loggedInAdmin)}
+      />
+    );
+  }
+
+  const headerInfo = TAB_TITLES[activeTab];
+  const newLeadCount = leads.filter((l) => l.status === 'New').length;
+
   return (
-    <div className="min-h-screen bg-slate-100/90 text-slate-900 flex flex-col selection:bg-teal-700 selection:text-white">
-      {/* Top Admin Header */}
-      <header className="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 text-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="relative h-10 w-44 aspect-[312/67]">
-                <Image
-                  src={SITE_INFO.logo}
-                  alt={SITE_INFO.name}
-                  fill
-                  priority
-                  className="object-contain brightness-0 invert"
-                />
-              </div>
-            </Link>
-            <div className="h-6 w-px bg-slate-700 hidden sm:block" />
-            <div className="hidden sm:flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 text-xs font-bold border border-teal-500/30 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                MongoDB Connected
-              </span>
-              <span className="text-xs text-slate-400 font-mono">/jakirhossain</span>
+    <div className="min-h-screen flex bg-slate-100 text-slate-900">
+      <AdminSidebar
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        admin={admin}
+        onLogout={handleLogout}
+        badges={{
+          newLeads: newLeadCount,
+          totalStudents: students.length,
+        }}
+      />
+
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Topbar */}
+        <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-xl border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+              aria-label="Open menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-lg font-black text-slate-900 truncate">
+                {headerInfo.title}
+              </h1>
+              <p className="text-[11px] text-slate-500 truncate hidden sm:block">
+                {headerInfo.subtitle}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <Database className="w-3.5 h-3.5" />
+              <span>jakirhossiandata</span>
+            </div>
+
             <button
-              onClick={fetchEnquiries}
+              type="button"
+              onClick={fetchAllCrmData}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 cursor-pointer transition-all"
-              title="Reload data from MongoDB"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-teal-400' : ''}`} />
-              <span>{loading ? 'Refreshing...' : 'Refresh'}</span>
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <span className="hidden sm:inline">{loading ? 'Syncing...' : 'Sync DB'}</span>
             </button>
 
             <button
-              onClick={handleExportCSV}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-md cursor-pointer transition-all"
-              title="Download spreadsheet"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Export CSV</span>
-            </button>
-
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-all"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Website</span>
-            </Link>
-
-            <button
+              type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 text-xs font-semibold border border-rose-800/60 cursor-pointer transition-all"
-              title="Sign out of Admin session"
+              className="lg:hidden p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 cursor-pointer"
+              title="Logout"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Logout</span>
+              <LogOut className="w-4 h-4" />
             </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {/* Welcome & Database Status Notice */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Admissions Lead &amp; Enquiry Management
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Real-time synchronization with MongoDB Atlas database for MBBS 2026 aspirant enquiries.
-            </p>
-          </div>
-          <div className="text-xs text-slate-500 font-medium self-start sm:self-auto">
-            Total in Database: <strong className="text-teal-800 font-bold">{enquiries.length}</strong> leads
-          </div>
-        </div>
-
-        {/* Database Error Banner */}
-        {error && (
-          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-sm">
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <h4 className="font-bold text-sm">MongoDB Connection Notice</h4>
-              <p className="text-xs leading-relaxed">{error}</p>
-              <p className="text-[11px] text-rose-600">
-                Tip: Make sure the MongoDB cluster IP access list allows connections (e.g. 0.0.0.0/0).
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* 4 Overview Metrics Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          <div className="neu-flat p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 border border-blue-200">
-              <Users className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Enquiries</p>
-              <h3 className="text-2xl font-black text-slate-900">{stats.total || enquiries.length}</h3>
-            </div>
-          </div>
-
-          <div className="neu-flat p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200">
-              <Clock className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">New / Pending</p>
-              <h3 className="text-2xl font-black text-amber-700">
-                {stats.new || enquiries.filter((e) => e.status === 'New').length}
-              </h3>
-            </div>
-          </div>
-
-          <div className="neu-flat p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 border border-purple-200">
-              <Phone className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Contacted</p>
-              <h3 className="text-2xl font-black text-purple-700">
-                {stats.contacted || enquiries.filter((e) => e.status === 'Contacted').length}
-              </h3>
-            </div>
-          </div>
-
-          <div className="neu-flat p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Admitted</p>
-              <h3 className="text-2xl font-black text-emerald-700">
-                {stats.admitted || enquiries.filter((e) => e.status === 'Admitted').length}
-              </h3>
-            </div>
-          </div>
-        </div>
-
-        {/* Filter & Search Bar */}
-        <div className="neu-flat p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-3">
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            {/* Search input */}
-            <div className="relative w-full md:flex-1">
-              <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search candidate name, mobile, email, NEET score, state..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition-all"
-              />
-              {search && (
-                <button
-                  onClick={() => setSearch('')}
-                  className="absolute right-3 top-2.5 text-xs text-slate-400 hover:text-slate-700"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Status Tabs */}
-            <div className="flex items-center gap-1 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
-              {['All', 'New', 'Contacted', 'Follow-Up', 'Admitted', 'Closed'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setStatusFilter(tab)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                    statusFilter === tab
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Enquiries List / Table */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold px-1">
-            <span>Showing {filteredEnquiries.length} matching enquiries</span>
-            <span>Sorted by newest submission</span>
-          </div>
-
-          {filteredEnquiries.length === 0 ? (
-            <div className="p-12 text-center rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-3">
-              <div className="w-16 h-16 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
-                <Users className="w-8 h-8" />
+        {/* Main Content Workspace */}
+        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto space-y-5">
+          {error && (
+            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-bold">MongoDB Sync Notice</p>
+                <p>{error}</p>
               </div>
-              <h3 className="text-lg font-bold text-slate-800">No Enquiries Found</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                {search || statusFilter !== 'All'
-                  ? 'No records match your active search or status filters. Try clearing your search filters.'
-                  : 'Candidate submissions from the "Enquiry Now" popup or Contact form will appear here automatically.'}
-              </p>
-              {(search || statusFilter !== 'All') && (
-                <button
-                  onClick={() => {
-                    setSearch('');
-                    setStatusFilter('All');
-                  }}
-                  className="px-4 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold shadow-sm"
-                >
-                  Reset Filters
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4">
-              {filteredEnquiries.map((enquiry) => {
-                const rawPhone = (enquiry.phone || '').replace(/\D/g, '');
-                const cleanPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
-
-                const statusColors = {
-                  New: 'bg-amber-100 text-amber-800 border-amber-300',
-                  Contacted: 'bg-blue-100 text-blue-800 border-blue-300',
-                  'Follow-Up': 'bg-purple-100 text-purple-800 border-purple-300',
-                  Admitted: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-                  Closed: 'bg-slate-100 text-slate-800 border-slate-300',
-                };
-
-                return (
-                  <div
-                    key={enquiry._id}
-                    className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all space-y-4 relative"
-                  >
-                    {/* Top Row: Candidate details & Action Buttons */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
-                            {enquiry.name}
-                          </h3>
-
-                          {/* Status Pill Badge */}
-                          <span
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
-                              statusColors[enquiry.status] || 'bg-slate-100 text-slate-700'
-                            }`}
-                          >
-                            {enquiry.status}
-                          </span>
-
-                          {/* Source Tag */}
-                          <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
-                            {enquiry.source || 'Enquiry Form'}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-3 text-xs text-slate-500 font-medium flex-wrap">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                            {new Date(enquiry.createdAt).toLocaleString('en-IN', {
-                              dateStyle: 'medium',
-                              timeStyle: 'short',
-                            })}
-                          </span>
-                          {enquiry.state && (
-                            <span className="flex items-center gap-1 text-slate-600">
-                              <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                              {enquiry.state}
-                            </span>
-                          )}
-                          {enquiry.neetScore && (
-                            <span className="flex items-center gap-1 text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                              <Award className="w-3.5 h-3.5 text-amber-600" />
-                              NEET: {enquiry.neetScore}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Quick Communication Actions (Call, WhatsApp, Email, Delete) */}
-                      <div className="flex items-center gap-2 shrink-0">
-                        {/* Direct Call */}
-                        <a
-                          href={`tel:${enquiry.phone}`}
-                          className="p-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 transition-colors flex items-center gap-1 text-xs font-bold"
-                          title="Call Candidate"
-                        >
-                          <Phone className="w-4 h-4" />
-                          <span className="hidden md:inline">Call</span>
-                        </a>
-
-                        {/* WhatsApp Direct */}
-                        <a
-                          href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                            `Hello ${enquiry.name}, this is Jakir Hossain Medical College & Research Institute Admissions Counseling Desk regarding your MBBS enquiry.`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors flex items-center gap-1 text-xs font-bold"
-                          title="WhatsApp Candidate"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          <span className="hidden md:inline">WhatsApp</span>
-                        </a>
-
-                        {/* Email if available */}
-                        {enquiry.email && (
-                          <a
-                            href={`mailto:${enquiry.email}?subject=${encodeURIComponent(
-                              'MBBS Admission 2026 - Jakir Hossain Medical College'
-                            )}`}
-                            className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors flex items-center gap-1 text-xs font-bold"
-                            title="Email Candidate"
-                          >
-                            <Mail className="w-4 h-4" />
-                          </a>
-                        )}
-
-                        {/* Delete button */}
-                        <button
-                          onClick={() => handleDelete(enquiry._id, enquiry.name)}
-                          disabled={updatingId === enquiry._id}
-                          className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer"
-                          title="Delete Lead"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Middle Grid: Phone, Email, Interested Course */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Phone Number</span>
-                        <a href={`tel:${enquiry.phone}`} className="font-mono font-bold text-slate-800 hover:text-teal-700">
-                          {enquiry.phone}
-                        </a>
-                      </div>
-
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Email Address</span>
-                        <span className="text-slate-800 font-medium truncate block">
-                          {enquiry.email || '—'}
-                        </span>
-                      </div>
-
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Interested Stream</span>
-                        <span className="text-teal-800 font-bold truncate block">
-                          {enquiry.course || 'MBBS Program'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Candidate Query / Message (if provided) */}
-                    {enquiry.message && (
-                      <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/60 text-xs text-slate-700 space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                          Candidate&apos;s Message:
-                        </span>
-                        <p className="leading-relaxed italic">&ldquo;{enquiry.message}&rdquo;</p>
-                      </div>
-                    )}
-
-                    {/* Bottom Status Changer & Counselor Notes */}
-                    <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs border-t border-slate-100">
-                      {/* Status Dropdown */}
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-600">Update Status:</span>
-                        <select
-                          value={enquiry.status}
-                          disabled={updatingId === enquiry._id}
-                          onChange={(e) =>
-                            handleStatusChange(enquiry._id, e.target.value as Enquiry['status'])
-                          }
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer shadow-sm"
-                        >
-                          <option value="New">🟡 New Lead</option>
-                          <option value="Contacted">🔵 Contacted</option>
-                          <option value="Follow-Up">🟣 Follow-Up Needed</option>
-                          <option value="Admitted">🟢 Admitted / Enrolled</option>
-                          <option value="Closed">⚪ Closed / Inactive</option>
-                        </select>
-                      </div>
-
-                      {/* Counselor Notes / Remark */}
-                      <div className="flex-1 max-w-md w-full">
-                        {editingNotesId === enquiry._id ? (
-                          <div className="flex items-center gap-1.5">
-                            <input
-                              type="text"
-                              value={notesDraft}
-                              onChange={(e) => setNotesDraft(e.target.value)}
-                              placeholder="Write counselor note / call summary..."
-                              className="w-full px-2.5 py-1 text-xs bg-white border border-teal-500 rounded-lg outline-none"
-                              autoFocus
-                            />
-                            <button
-                              onClick={() => handleSaveNotes(enquiry._id)}
-                              className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold text-xs shrink-0 cursor-pointer"
-                            >
-                              Save
-                            </button>
-                            <button
-                              onClick={() => setEditingNotesId(null)}
-                              className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs shrink-0 cursor-pointer"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        ) : (
-                          <div
-                            onClick={() => {
-                              setEditingNotesId(enquiry._id);
-                              setNotesDraft(enquiry.notes || '');
-                            }}
-                            className="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 cursor-pointer text-slate-600 transition-colors"
-                            title="Click to edit counseling notes"
-                          >
-                            <span className="truncate text-[11px]">
-                              {enquiry.notes ? (
-                                <span>📝 <strong>Note:</strong> {enquiry.notes}</span>
-                              ) : (
-                                <span className="text-slate-400 italic">+ Add counselor note...</span>
-                              )}
-                            </span>
-                            <Edit3 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
             </div>
           )}
-        </div>
-      </main>
 
-      {/* Admin Footer */}
-      <footer className="mt-12 py-4 px-6 border-t border-slate-200 bg-white text-center text-xs text-slate-500">
-        Jakir Hossain Medical College &amp; Research Institute — Admissions Administration Portal • Connected to MongoDB Cluster0
-      </footer>
+          {activeTab === 'overview' && (
+            <OverviewView
+              data={overview}
+              loading={loading}
+              seeding={seeding}
+              onSeedData={handleSeedData}
+              onNavigate={setActiveTab}
+            />
+          )}
+
+          {activeTab === 'leads' && (
+            <LeadsView
+              leads={leads}
+              onRefresh={fetchAllCrmData}
+              onConvertedToStudent={() => setActiveTab('students')}
+            />
+          )}
+
+          {activeTab === 'students' && (
+            <StudentsView students={students} onRefresh={fetchAllCrmData} />
+          )}
+
+          {activeTab === 'admissions' && (
+            <AdmissionsVerificationView students={students} onRefresh={fetchAllCrmData} />
+          )}
+
+          {activeTab === 'fees' && (
+            <FeesView
+              fees={fees}
+              summary={feeSummary}
+              students={students}
+              onRefresh={fetchAllCrmData}
+            />
+          )}
+
+          {activeTab === 'attendance' && (
+            <AttendanceView
+              students={students}
+              sessions={attendanceSessions}
+              existingRecords={attendanceRecords}
+              onRefresh={fetchAllCrmData}
+            />
+          )}
+
+          {activeTab === 'faculty' && (
+            <FacultyView faculty={faculty} onRefresh={fetchAllCrmData} />
+          )}
+
+          {activeTab === 'hostel' && (
+            <HostelView
+              rooms={rooms}
+              students={students}
+              onRefresh={fetchAllCrmData}
+            />
+          )}
+
+          {activeTab === 'notices' && (
+            <NoticesView notices={notices} onRefresh={fetchAllCrmData} />
+          )}
+
+          {activeTab === 'settings' && (
+            <SettingsView
+              currentAdmin={admin}
+              adminsList={adminsList}
+              seeding={seeding}
+              onSeedData={handleSeedData}
+              onProfileUpdated={setAdmin}
+              onRefresh={fetchAllCrmData}
+            />
+          )}
+        </main>
+      </div>
     </div>
   );
 }
-
